@@ -1,0 +1,25 @@
+/* Shared look for every page of the quiz site. Colors, layout and components come from Tailwind classes. */
+body { font-family: 'Inter', system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.15); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.8); }
+.dark ::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.1); }
+.dark ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); }
+
+/* Horizontal tab rows that scroll without a visible bar */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Keyboard focus */
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+
+/* Code and math */
+.code-snippet { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

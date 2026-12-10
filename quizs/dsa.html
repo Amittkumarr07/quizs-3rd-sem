@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <script src="../assets/theme.js"></script>
     <title>SBTE Bihar Sem-III: DSA (T2418301) Objective Quiz Portal</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -122,9 +124,10 @@
                     </button>
                 </div>
 
+                <a href="../index.html" title="All subjects" class="h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex items-center gap-2 text-sm font-semibold"><i class="fa-solid fa-house"></i><span class="hidden sm:inline">Home</span></a>
                 <!-- Theme Toggle Button -->
                 <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i id="theme-icon" class="fa-solid fa-sun"></i>
+                    <i data-theme-icon class="fa-solid fa-sun"></i>
                 </button>
             </div>
         </div>
@@ -1627,17 +1630,6 @@
         }
 
         // Theme Toggle
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const iconEl = document.getElementById('theme-icon');
-            if (htmlEl.classList.contains('dark')) {
-                htmlEl.classList.remove('dark');
-                iconEl.className = 'fa-solid fa-moon text-slate-700';
-            } else {
-                htmlEl.classList.add('dark');
-                iconEl.className = 'fa-solid fa-sun text-amber-400';
-            }
-        }
 
         // Combined Filtering Logic
         function applyAllFilters() {

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/shared.css">
+    <script src="../assets/theme.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <title>SBTE Bihar • Digital Electronics & Microprocessor (T2418304) Exam Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -38,43 +42,34 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Top Navigation Header -->
-  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- Brand & Course Info -->
-        <div class="flex items-center gap-3">
-          <div class="bg-indigo-500/20 border border-indigo-400/30 p-2 rounded-xl shrink-0">
-            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-2 py-0.5 rounded-full">SBTE Bihar • Diploma CSE Sem III</span>
-              <span class="text-[11px] font-bold text-emerald-400">Course Code: T2418304</span>
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 shrink-0">
+                    <i class="fa-solid fa-microchip text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">T2418304</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Diploma CSE / AIML • Sem-III</span>
+                    </div>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Digital Electronics &amp; Microprocessor</h1>
+                </div>
             </div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight mt-0.5">Digital Electronics & Microprocessor</h1>
-          </div>
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <nav class="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-1" aria-label="Sections">
+                    <button id="tab-quiz" onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">Interactive Quiz (80 Questions)</button>
+                    <button id="tab-pattern" onclick="switchTab('pattern')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Paper Pattern &amp; Syllabus Map</button>
+                    <button id="tab-subjective" onclick="switchTab('subjective')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Important 4M &amp; 6M Questions</button>
+                </nav>
+                <a href="../index.html" title="All subjects" class="h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex items-center gap-2 text-sm font-semibold"><i class="fa-solid fa-house"></i><span class="hidden sm:inline">Home</span></a>
+                <button type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><i data-theme-icon class="fa-solid fa-sun text-amber-400"></i></button>
+            </div>
         </div>
-
-        <!-- 3 Primary Navigation Tabs -->
-        <nav class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 overflow-x-auto">
-          <button id="tab-quiz" onclick="switchTab('quiz')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm">
-            Interactive Quiz (80 Questions)
-          </button>
-          <button id="tab-pattern" onclick="switchTab('pattern')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white">
-            Paper Pattern & Syllabus Map
-          </button>
-          <button id="tab-subjective" onclick="switchTab('subjective')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white">
-            Important 4M & 6M Questions
-          </button>
-        </nav>
-      </div>
-    </div>
-  </header>
+    </header>
 
   <!-- ======================================================================= -->
   <!-- TAB 1: INTERACTIVE QUIZ (Start Screen -> 1-by-1 Card -> Final Report)   -->
@@ -82,7 +77,7 @@
   <main id="view-quiz" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-center">
 
     <!-- 1A. START / CONFIGURATION SCREEN -->
-    <section id="quiz-start-screen" class="animate-card bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+    <section id="quiz-start-screen" class="animate-card bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden dark:bg-slate-900 dark:border-slate-800">
       <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-900 p-6 sm:p-8 text-white">
         <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/10 border border-white/20 px-3 py-1 rounded-full mb-3">
           One-Question-at-a-Time Stepper • 80 Master Questions
@@ -99,25 +94,25 @@
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">1. Choose Quiz Mode</label>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Practice Mode -->
-            <button type="button" id="card-mode-practice" onclick="selectStartMode('practice')" class="text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 transition">
+            <button type="button" id="card-mode-practice" onclick="selectStartMode('practice')" class="text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 transition dark:bg-indigo-950/40">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">Untimed Learning</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg dark:text-indigo-300 dark:bg-indigo-900/60">Untimed Learning</span>
                 <span id="check-mode-practice" class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">✓</span>
               </div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Practice Mode (1-by-1 Instant Feedback)</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">Practice Mode (1-by-1 Instant Feedback)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed dark:text-slate-400">
                 Shows green/red validation and a detailed <strong>Explanation & Concept Note</strong> immediately upon clicking an option, then reveals <strong>Next Question →</strong>.
               </p>
             </button>
 
             <!-- SBTE 20-Mark Exam Simulation -->
-            <button type="button" id="card-mode-exam" onclick="selectStartMode('exam')" class="text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+            <button type="button" id="card-mode-exam" onclick="selectStartMode('exam')" class="text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition dark:border-slate-800 dark:hover:border-slate-700 dark:bg-slate-900">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">Group A Simulation • 15 Mins</span>
-                <span id="check-mode-exam" class="w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg dark:text-amber-200 dark:bg-amber-900/60">Group A Simulation • 15 Mins</span>
+                <span id="check-mode-exam" class="w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold dark:border-slate-700">✓</span>
               </div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">SBTE 20-Mark Exam Simulation</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">SBTE 20-Mark Exam Simulation</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed dark:text-slate-400">
                 Picks 10 syllabus-aligned questions × 2 marks = <strong>20 Marks</strong> with a 15-minute countdown timer, matching the exact Group A pattern of T2418304.
               </p>
             </button>
@@ -125,16 +120,16 @@
         </div>
 
         <!-- Filters -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4 dark:bg-slate-950 dark:border-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Filter Question Bank</span>
-            <span id="start-pool-badge" class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">80 Questions Selected</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Filter Question Bank</span>
+            <span id="start-pool-badge" class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full dark:text-indigo-300 dark:bg-indigo-900/60">80 Questions Selected</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div id="source-filter-group">
-              <label for="start-source" class="block text-xs font-bold text-slate-700 mb-1.5">Paper Source</label>
-              <select id="start-source" onchange="updateStartPoolCount()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label for="start-source" class="block text-xs font-bold text-slate-700 mb-1.5 dark:text-slate-300">Paper Source</label>
+              <select id="start-source" onchange="updateStartPoolCount()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                 <option value="ALL">All Sources (80)</option>
                 <option value="2024 Odd T2418304">2024 Odd T2418304 (10)</option>
                 <option value="2025 Odd T2418304">2025 Odd T2418304 (10)</option>
@@ -146,8 +141,8 @@
             </div>
 
             <div>
-              <label for="start-unit" class="block text-xs font-bold text-slate-700 mb-1.5">Syllabus Unit</label>
-              <select id="start-unit" onchange="updateStartPoolCount()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label for="start-unit" class="block text-xs font-bold text-slate-700 mb-1.5 dark:text-slate-300">Syllabus Unit</label>
+              <select id="start-unit" onchange="updateStartPoolCount()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                 <option value="ALL">All Units (Units 1 to 5)</option>
                 <option value="Unit 1">Unit 1 (Number Systems, Boolean & Gates)</option>
                 <option value="Unit 2">Unit 2 (Combinational & Sequential Circuits)</option>
@@ -160,15 +155,15 @@
 
           <!-- Syllabus Filter Toggle -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-2">Syllabus Scope</label>
+            <label class="block text-xs font-bold text-slate-700 mb-2 dark:text-slate-300">Syllabus Scope</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" id="syl-btn-all" onclick="setSyllabusFilter(false)" class="px-4 py-2.5 rounded-xl border-2 border-indigo-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between">
+              <button type="button" id="syl-btn-all" onclick="setSyllabusFilter(false)" class="px-4 py-2.5 rounded-xl border-2 border-indigo-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between dark:bg-slate-900 dark:text-slate-100">
                 <span>All Questions (Include 2018304 Topics)</span>
-                <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">80 Total</span>
+                <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded dark:text-slate-400 dark:bg-slate-800">80 Total</span>
               </button>
-              <button type="button" id="syl-btn-new" onclick="setSyllabusFilter(true)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between">
+              <button type="button" id="syl-btn-new" onclick="setSyllabusFilter(true)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-600">
                 <span>New Syllabus T2418304 Only</span>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">76 Matched</span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded dark:text-emerald-300 dark:bg-emerald-900/60">76 Matched</span>
               </button>
             </div>
           </div>
@@ -176,8 +171,8 @@
 
         <!-- Start Quiz CTA -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-          <p class="text-xs text-slate-500">
-            Keyboard shortcuts: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700">1–4</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700">A–D</kbd> to answer • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700">Enter</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700">→</kbd> for Next.
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Keyboard shortcuts: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">1–4</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">A–D</kbd> to answer • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">Enter</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-semibold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">→</kbd> for Next.
           </p>
           <button type="button" id="btn-start-quiz" onclick="startQuizSession()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
             <span id="btn-start-label">Start Quiz (80 Qs) →</span>
@@ -189,20 +184,20 @@
     <!-- 1B. ACTIVE QUIZ SCREEN (STRICTLY ONE QUESTION AT A TIME) -->
     <section id="quiz-active-screen" class="hidden space-y-4">
       <!-- Top Bar: Progress Bar, Question X of Y, Live Score, Timer, Quit/Reset -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3 dark:bg-slate-900 dark:border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-3">
-            <span id="active-q-counter" class="text-sm sm:text-base font-extrabold text-slate-900">
+            <span id="active-q-counter" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
               Question 1 of 80
             </span>
-            <span id="active-mode-pill" class="text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+            <span id="active-mode-pill" class="text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800">
               Practice Mode
             </span>
           </div>
 
           <div class="flex items-center gap-2.5">
             <!-- Countdown Timer (Exam Mode) -->
-            <div id="active-timer-badge" class="hidden items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            <div id="active-timer-badge" class="hidden items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold dark:bg-amber-950 dark:border-amber-800 dark:text-amber-200">
               <span>⏱</span>
               <span id="active-timer-text">15:00</span>
             </div>
@@ -215,31 +210,31 @@
             </div>
 
             <!-- Quit / Reset Button -->
-            <button type="button" onclick="resetToStartScreen()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+            <button type="button" onclick="resetToStartScreen()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-700 text-xs sm:text-sm font-bold transition dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-rose-950 dark:hover:text-rose-300 dark:hover:border-rose-800 dark:text-slate-300">
               Quit / Reset
             </button>
           </div>
         </div>
 
         <!-- Visual Progress Bar -->
-        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden dark:bg-slate-800">
           <div id="active-progress-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 1.25%"></div>
         </div>
       </div>
 
       <!-- Single Clean Centered Question Card -->
-      <div id="active-question-card" class="animate-card bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div id="active-question-card" class="animate-card bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 dark:bg-slate-900 dark:border-slate-800">
         <!-- Badges: Unit, Paper Source, Syllabus Alignment -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="card-unit-badge" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg">
+            <span id="card-unit-badge" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg dark:text-indigo-300 dark:bg-indigo-950 dark:border-indigo-800">
               Unit 1 • Number Systems, Boolean & Gates
             </span>
-            <span id="card-source-badge" class="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">
+            <span id="card-source-badge" class="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg dark:text-slate-300 dark:bg-slate-800">
               2024 Odd T2418304
             </span>
           </div>
-          <span id="card-syllabus-badge" class="text-xs font-extrabold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200">
+          <span id="card-syllabus-badge" class="text-xs font-extrabold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800">
             T2418304 Match
           </span>
         </div>
@@ -253,16 +248,16 @@
         <!-- Explanation & Concept Note Box (Revealed upon selection) -->
         <div id="card-explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border">
           <div id="card-explanation-heading" class="text-xs font-extrabold uppercase tracking-wider mb-1.5"></div>
-          <p id="card-explanation-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          <p id="card-explanation-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed dark:text-slate-300"></p>
         </div>
 
         <!-- Stepper Footer Controls -->
-        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" id="btn-prev-step" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs sm:text-sm font-bold transition">
+        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3 dark:border-slate-800">
+          <button type="button" id="btn-prev-step" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs sm:text-sm font-bold transition dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300">
             ← Previous
           </button>
 
-          <button type="button" id="btn-next-step" onclick="goNextQuestion()" disabled class="px-6 sm:px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold shadow-md shadow-indigo-600/20 disabled:shadow-none transition flex items-center gap-2">
+          <button type="button" id="btn-next-step" onclick="goNextQuestion()" disabled class="px-6 sm:px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold shadow-md shadow-indigo-600/20 disabled:shadow-none transition flex items-center gap-2 dark:disabled:bg-slate-700">
             <span id="btn-next-step-text">Next Question →</span>
           </button>
         </div>
@@ -271,7 +266,7 @@
 
     <!-- 1C. FINAL ANALYTICS REPORT SCREEN -->
     <section id="quiz-report-screen" class="hidden animate-card space-y-6">
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden dark:bg-slate-900 dark:border-slate-800">
         <div class="bg-gradient-to-r from-slate-900 to-indigo-900 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">SBTE Bihar T2418304 • Quiz Analytics</span>
@@ -281,7 +276,7 @@
             <button type="button" onclick="retakeSameQuiz()" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs sm:text-sm transition">
               Retake Quiz
             </button>
-            <button type="button" onclick="resetToStartScreen()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">
+            <button type="button" onclick="resetToStartScreen()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
               Change Filters
             </button>
           </div>
@@ -290,37 +285,37 @@
         <div class="p-6 sm:p-8 space-y-6">
           <!-- KPI Metric Cards -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4">
-              <div class="text-xs font-bold text-indigo-700">Overall Score</div>
-              <div id="rep-score" class="text-xl sm:text-2xl font-extrabold text-indigo-700 mt-1">0 / 20</div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 dark:bg-indigo-950/70 dark:border-indigo-800">
+              <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">Overall Score</div>
+              <div id="rep-score" class="text-xl sm:text-2xl font-extrabold text-indigo-700 mt-1 dark:text-indigo-300">0 / 20</div>
             </div>
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
-              <div class="text-xs font-bold text-emerald-700">Percentage</div>
-              <div id="rep-percent" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 dark:bg-emerald-950/70 dark:border-emerald-800">
+              <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Percentage</div>
+              <div id="rep-percent" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1 dark:text-emerald-400">0%</div>
             </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs font-bold text-slate-600">Correct / Wrong</div>
-              <div id="rep-accuracy" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 / 0</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 dark:bg-slate-950 dark:border-slate-800">
+              <div class="text-xs font-bold text-slate-600 dark:text-slate-400">Correct / Wrong</div>
+              <div id="rep-accuracy" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 dark:text-slate-100">0 / 0</div>
             </div>
-            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
-              <div class="text-xs font-bold text-amber-800">Unanswered</div>
-              <div id="rep-unanswered" class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1">0</div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 dark:bg-amber-950/70 dark:border-amber-800">
+              <div class="text-xs font-bold text-amber-800 dark:text-amber-200">Unanswered</div>
+              <div id="rep-unanswered" class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1 dark:text-amber-300">0</div>
             </div>
           </div>
 
           <!-- Unit-wise Performance Bars (Units 1–5) -->
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Unit-Wise Performance Breakdown (Units 1–5)</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 dark:text-slate-400">Unit-Wise Performance Breakdown (Units 1–5)</h3>
             <div id="rep-unit-bars" class="space-y-2.5"></div>
           </div>
 
           <!-- Action Controls -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
             <button type="button" id="btn-practice-missed" onclick="practiceMissedQuestions()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm transition">
               Practice Missed Questions (0)
             </button>
 
-            <button type="button" id="btn-toggle-review" onclick="toggleReviewAllList()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+            <button type="button" id="btn-toggle-review" onclick="toggleReviewAllList()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-xs sm:text-sm transition dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100">
               Review All Answered Questions ▼
             </button>
           </div>
@@ -340,14 +335,14 @@
   <!-- ======================================================================= -->
   <main id="view-pattern" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     <!-- 1. T2418304 vs 2018304 Structural Comparison -->
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5 dark:bg-slate-900 dark:border-slate-800">
       <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">SBTE Bihar Curriculum Analysis</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">New OBE Syllabus (T2418304) vs. Old Syllabus (2018304)</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">Comparison across 5 SBTE examination papers (2023 Odd, 2024 Odd, 2025 Odd, and 2025 Supplementary papers).</p>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full dark:text-indigo-300 dark:bg-indigo-950">SBTE Bihar Curriculum Analysis</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 dark:text-slate-100">New OBE Syllabus (T2418304) vs. Old Syllabus (2018304)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 dark:text-slate-400">Comparison across 5 SBTE examination papers (2023 Odd, 2024 Odd, 2025 Odd, and 2025 Supplementary papers).</p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-slate-900 text-white">
@@ -356,31 +351,31 @@
               <th class="p-3.5 font-bold text-amber-300">Old Syllabus (2018304)</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-200">
-            <tr class="bg-white">
-              <td class="p-3.5 font-bold text-slate-800">Group A (Objective)</td>
-              <td class="p-3.5 font-semibold text-emerald-700">10 Questions × 2 Marks = 20 Marks (MCQs, Fill-in-Blanks, True/False, Column Matching)</td>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr class="bg-white dark:bg-slate-900">
+              <td class="p-3.5 font-bold text-slate-800 dark:text-slate-100">Group A (Objective)</td>
+              <td class="p-3.5 font-semibold text-emerald-700 dark:text-emerald-300">10 Questions × 2 Marks = 20 Marks (MCQs, Fill-in-Blanks, True/False, Column Matching)</td>
               <td class="p-3.5">20 Questions × 1 Mark = 20 Marks (or 10 × 2 Marks in 2025 Supp-2)</td>
             </tr>
-            <tr class="bg-slate-50/70">
-              <td class="p-3.5 font-bold text-slate-800">Group B (Short Answer)</td>
+            <tr class="bg-slate-50/70 dark:bg-slate-950/70">
+              <td class="p-3.5 font-bold text-slate-800 dark:text-slate-100">Group B (Short Answer)</td>
               <td class="p-3.5">5 Questions (each with internal OR) × 4 Marks = 20 Marks</td>
               <td class="p-3.5">5 Questions (each with internal OR) × 4 Marks = 20 Marks</td>
             </tr>
-            <tr class="bg-white">
-              <td class="p-3.5 font-bold text-slate-800">Group C (Long Answer)</td>
+            <tr class="bg-white dark:bg-slate-900">
+              <td class="p-3.5 font-bold text-slate-800 dark:text-slate-100">Group C (Long Answer)</td>
               <td class="p-3.5">5 Questions (each with internal OR) × 6 Marks = 30 Marks</td>
               <td class="p-3.5">5 Questions (each with internal OR) × 6 Marks = 30 Marks</td>
             </tr>
-            <tr class="bg-slate-50/70">
-              <td class="p-3.5 font-bold text-slate-800">Newly Added in T2418304</td>
-              <td class="p-3.5 text-emerald-800 font-medium">Op-Amp (Inverting & Non-Inverting), 8085 Assembly Language Programming, Intel 8255 PPI, Intel 8253/8254 Timer, Memory & I/O Interfacing</td>
-              <td class="p-3.5 text-slate-500">Not present in 2018304</td>
+            <tr class="bg-slate-50/70 dark:bg-slate-950/70">
+              <td class="p-3.5 font-bold text-slate-800 dark:text-slate-100">Newly Added in T2418304</td>
+              <td class="p-3.5 text-emerald-800 font-medium dark:text-emerald-200">Op-Amp (Inverting & Non-Inverting), 8085 Assembly Language Programming, Intel 8255 PPI, Intel 8253/8254 Timer, Memory & I/O Interfacing</td>
+              <td class="p-3.5 text-slate-500 dark:text-slate-400">Not present in 2018304</td>
             </tr>
-            <tr class="bg-white">
-              <td class="p-3.5 font-bold text-slate-800">Removed from T2418304</td>
-              <td class="p-3.5 text-slate-500">Excluded from T2418304 exam scope</td>
-              <td class="p-3.5 text-amber-800 font-medium">8086 Microprocessor Pins, Gray/Weighted Codes, 9's/10's Complement, Johnson & Decade Counters, LED/LCD/Dot-Matrix Displays</td>
+            <tr class="bg-white dark:bg-slate-900">
+              <td class="p-3.5 font-bold text-slate-800 dark:text-slate-100">Removed from T2418304</td>
+              <td class="p-3.5 text-slate-500 dark:text-slate-400">Excluded from T2418304 exam scope</td>
+              <td class="p-3.5 text-amber-800 font-medium dark:text-amber-200">8086 Microprocessor Pins, Gray/Weighted Codes, 9's/10's Complement, Johnson & Decade Counters, LED/LCD/Dot-Matrix Displays</td>
             </tr>
           </tbody>
         </table>
@@ -388,70 +383,70 @@
     </section>
 
     <!-- 2. Official Unit-Wise Marks Distribution Table (Units 1–5 = 70 Marks) -->
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5 dark:bg-slate-900 dark:border-slate-800">
       <div>
-        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Official T2418304 Unit-Wise Marks Distribution (Total: 70 Marks)</h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">End Theory Assessment (ETA) specification table across Remember (R), Understanding (U), and Application (A) levels.</p>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100">Official T2418304 Unit-Wise Marks Distribution (Total: 70 Marks)</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 dark:text-slate-400">End Theory Assessment (ETA) specification table across Remember (R), Understanding (U), and Application (A) levels.</p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
-            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-800">
               <th class="p-3.5 font-extrabold">Unit</th>
               <th class="p-3.5 font-extrabold">Unit Title</th>
               <th class="p-3.5 font-extrabold text-center">Hours</th>
               <th class="p-3.5 font-extrabold text-center">Remember (R)</th>
               <th class="p-3.5 font-extrabold text-center">Understand (U)</th>
               <th class="p-3.5 font-extrabold text-center">Apply (A)</th>
-              <th class="p-3.5 font-extrabold text-center text-indigo-700">Total Marks</th>
+              <th class="p-3.5 font-extrabold text-center text-indigo-700 dark:text-indigo-300">Total Marks</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-200">
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
             <tr>
-              <td class="p-3.5 font-bold text-indigo-700">Unit 1</td>
+              <td class="p-3.5 font-bold text-indigo-700 dark:text-indigo-300">Unit 1</td>
               <td class="p-3.5 font-semibold">Number Systems, Boolean Algebra and Logic Gates</td>
               <td class="p-3.5 text-center">8</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">5</td>
-              <td class="p-3.5 text-center font-extrabold text-indigo-700">13</td>
+              <td class="p-3.5 text-center font-extrabold text-indigo-700 dark:text-indigo-300">13</td>
             </tr>
-            <tr class="bg-slate-50/60">
-              <td class="p-3.5 font-bold text-indigo-700">Unit 2</td>
+            <tr class="bg-slate-50/60 dark:bg-slate-950/60">
+              <td class="p-3.5 font-bold text-indigo-700 dark:text-indigo-300">Unit 2</td>
               <td class="p-3.5 font-semibold">Combinational and Sequential Logic Circuits</td>
               <td class="p-3.5 text-center">10</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">7</td>
               <td class="p-3.5 text-center">5</td>
-              <td class="p-3.5 text-center font-extrabold text-indigo-700">16</td>
+              <td class="p-3.5 text-center font-extrabold text-indigo-700 dark:text-indigo-300">16</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-bold text-indigo-700">Unit 3</td>
+              <td class="p-3.5 font-bold text-indigo-700 dark:text-indigo-300">Unit 3</td>
               <td class="p-3.5 font-semibold">Data Converters and Memory Devices</td>
               <td class="p-3.5 text-center">8</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">4</td>
-              <td class="p-3.5 text-center font-extrabold text-indigo-700">12</td>
+              <td class="p-3.5 text-center font-extrabold text-indigo-700 dark:text-indigo-300">12</td>
             </tr>
-            <tr class="bg-indigo-50/40">
-              <td class="p-3.5 font-bold text-indigo-700">Unit 4</td>
+            <tr class="bg-indigo-50/40 dark:bg-indigo-950/40">
+              <td class="p-3.5 font-bold text-indigo-700 dark:text-indigo-300">Unit 4</td>
               <td class="p-3.5 font-semibold">Basics, Instruction Set and Programming of 8085 Microprocessor</td>
               <td class="p-3.5 text-center">14</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">8</td>
               <td class="p-3.5 text-center">6</td>
-              <td class="p-3.5 text-center font-extrabold text-indigo-700">18</td>
+              <td class="p-3.5 text-center font-extrabold text-indigo-700 dark:text-indigo-300">18</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-bold text-indigo-700">Unit 5</td>
+              <td class="p-3.5 font-bold text-indigo-700 dark:text-indigo-300">Unit 5</td>
               <td class="p-3.5 font-semibold">Interfacing with 8085 Microprocessor (8255, 8253/54, Memory)</td>
               <td class="p-3.5 text-center">8</td>
               <td class="p-3.5 text-center">3</td>
               <td class="p-3.5 text-center">4</td>
               <td class="p-3.5 text-center">4</td>
-              <td class="p-3.5 text-center font-extrabold text-indigo-700">11</td>
+              <td class="p-3.5 text-center font-extrabold text-indigo-700 dark:text-indigo-300">11</td>
             </tr>
             <tr class="bg-slate-900 text-white font-extrabold">
               <td class="p-3.5" colspan="2">Total End Semester Theory Assessment (ETA)</td>
@@ -467,24 +462,24 @@
     </section>
 
     <!-- 3. MCQ Trend Analysis -->
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
-      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Group A Objective Question Trend Analysis</h3>
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4 dark:bg-slate-900 dark:border-slate-800">
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100">Group A Objective Question Trend Analysis</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-extrabold text-indigo-700">1. Unit 4 & Unit 5 Dominate Group A (50% Weightage)</div>
-          <p class="text-slate-600 leading-relaxed">In every T2418304 paper (2024 Odd, 2025 Odd, 2025 Supp), <strong>5 out of 10 objective questions (10 marks)</strong> come directly from 8085 bus widths, PC/SP sizes, addressing modes, interrupts, and Intel 8255 ports/modes.</p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 dark:bg-slate-950 dark:border-slate-800">
+          <div class="font-extrabold text-indigo-700 dark:text-indigo-300">1. Unit 4 & Unit 5 Dominate Group A (50% Weightage)</div>
+          <p class="text-slate-600 leading-relaxed dark:text-slate-400">In every T2418304 paper (2024 Odd, 2025 Odd, 2025 Supp), <strong>5 out of 10 objective questions (10 marks)</strong> come directly from 8085 bus widths, PC/SP sizes, addressing modes, interrupts, and Intel 8255 ports/modes.</p>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-extrabold text-emerald-700">2. Mixed Question Formats (2 Marks Each)</div>
-          <p class="text-slate-600 leading-relaxed">Instead of 20 single-mark MCQs, T2418304 asks 10 two-mark items combining <strong>Fill-in-the-blanks</strong>, <strong>True/False assertions</strong>, and <strong>3-to-4 row Column Matching</strong> (Flags, Instructions, Memory types).</p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 dark:bg-slate-950 dark:border-slate-800">
+          <div class="font-extrabold text-emerald-700 dark:text-emerald-300">2. Mixed Question Formats (2 Marks Each)</div>
+          <p class="text-slate-600 leading-relaxed dark:text-slate-400">Instead of 20 single-mark MCQs, T2418304 asks 10 two-mark items combining <strong>Fill-in-the-blanks</strong>, <strong>True/False assertions</strong>, and <strong>3-to-4 row Column Matching</strong> (Flags, Instructions, Memory types).</p>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-extrabold text-slate-900">3. Recurring Exact & Parallel Numericals</div>
-          <p class="text-slate-600 leading-relaxed">Octal <code>(452)₈</code> appeared in both 2024 Odd (asked in Binary = <code>100101010</code>) and 2025 Odd (asked in Decimal = <code>298</code>). Half Subtractor I/O (2024) was mirrored by Half Adder I/O (2025).</p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 dark:bg-slate-950 dark:border-slate-800">
+          <div class="font-extrabold text-slate-900 dark:text-slate-100">3. Recurring Exact & Parallel Numericals</div>
+          <p class="text-slate-600 leading-relaxed dark:text-slate-400">Octal <code>(452)₈</code> appeared in both 2024 Odd (asked in Binary = <code>100101010</code>) and 2025 Odd (asked in Decimal = <code>298</code>). Half Subtractor I/O (2024) was mirrored by Half Adder I/O (2025).</p>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-extrabold text-amber-700">4. Caution on Old 2018304 Papers</div>
-          <p class="text-slate-600 leading-relaxed">While 80% of 2018304 questions overlap with T2418304 Units 1–4, ignore <strong>8086 pinout</strong>, <strong>Gray code</strong>, <strong>9's complement</strong>, and <strong>Johnson counter</strong> questions for the new exam.</p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 dark:bg-slate-950 dark:border-slate-800">
+          <div class="font-extrabold text-amber-700 dark:text-amber-300">4. Caution on Old 2018304 Papers</div>
+          <p class="text-slate-600 leading-relaxed dark:text-slate-400">While 80% of 2018304 questions overlap with T2418304 Units 1–4, ignore <strong>8086 pinout</strong>, <strong>Gray code</strong>, <strong>9's complement</strong>, and <strong>Johnson counter</strong> questions for the new exam.</p>
         </div>
       </div>
     </section>
@@ -494,16 +489,16 @@
   <!-- TAB 3: IMPORTANT 4M & 6M QUESTIONS                                      -->
   <!-- ======================================================================= -->
   <main id="view-subjective" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6 dark:bg-slate-900 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Group B (4M) & Group C (6M) Bank</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Important Subjective Questions (All 5 Papers Mapped)</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">Curated unit-wise subjective questions tagged by marks, exam frequency, and syllabus status.</p>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full dark:text-indigo-300 dark:bg-indigo-950">Group B (4M) & Group C (6M) Bank</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 dark:text-slate-100">Important Subjective Questions (All 5 Papers Mapped)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 dark:text-slate-400">Curated unit-wise subjective questions tagged by marks, exam frequency, and syllabus status.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="sub-filter-all" onclick="filterSubjective(false)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition">Show All</button>
-          <button type="button" id="sub-filter-new" onclick="filterSubjective(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">New T2418304 Only</button>
+          <button type="button" id="sub-filter-new" onclick="filterSubjective(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">New T2418304 Only</button>
         </div>
       </div>
 
@@ -1640,10 +1635,10 @@
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
           el.classList.remove('hidden');
-          btn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
         } else {
           el.classList.add('hidden');
-          btn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
         }
       });
     }
@@ -1660,16 +1655,16 @@
       const srcGroup = document.getElementById('source-filter-group');
 
       if (mode === 'practice') {
-        cardP.className = "text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 transition";
+        cardP.className = "text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 transition dark:bg-indigo-950/40";
         chkP.className = "w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold";
-        cardE.className = "text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
-        chkE.className = "w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold";
+        cardE.className = "text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition dark:border-slate-800 dark:hover:border-slate-700 dark:bg-slate-900";
+        chkE.className = "w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold dark:border-slate-700";
         srcGroup.classList.remove('opacity-50', 'pointer-events-none');
       } else {
-        cardE.className = "text-left p-5 rounded-2xl border-2 border-amber-500 bg-amber-50/40 transition";
+        cardE.className = "text-left p-5 rounded-2xl border-2 border-amber-500 bg-amber-50/40 transition dark:bg-amber-950/40";
         chkE.className = "w-5 h-5 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center font-bold";
-        cardP.className = "text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
-        chkP.className = "w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold";
+        cardP.className = "text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition dark:border-slate-800 dark:hover:border-slate-700 dark:bg-slate-900";
+        chkP.className = "w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold dark:border-slate-700";
         srcGroup.classList.add('opacity-50', 'pointer-events-none');
       }
       updateStartPoolCount();
@@ -1681,11 +1676,11 @@
       const btnNew = document.getElementById('syl-btn-new');
 
       if (!newOnly) {
-        btnAll.className = "px-4 py-2.5 rounded-xl border-2 border-indigo-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between";
-        btnNew.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between";
+        btnAll.className = "px-4 py-2.5 rounded-xl border-2 border-indigo-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between dark:bg-slate-900 dark:text-slate-100";
+        btnNew.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-600";
       } else {
-        btnNew.className = "px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between";
-        btnAll.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between";
+        btnNew.className = "px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-white text-left text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between dark:bg-slate-900 dark:text-slate-100";
+        btnAll.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-left text-xs sm:text-sm font-semibold text-slate-600 hover:border-slate-400 flex items-center justify-between dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-600";
       }
       updateStartPoolCount();
     }
@@ -1824,29 +1819,29 @@
       const sylBadge = document.getElementById('card-syllabus-badge');
       if (q.isOldSyllabus) {
         sylBadge.textContent = "Old 2018304 Only";
-        sylBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-200";
+        sylBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800";
       } else {
         sylBadge.textContent = "T2418304 Match";
-        sylBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200";
+        sylBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800";
       }
 
       // Render Question Stem + Optional Clean Match Table
-      let stemHtml = `<h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug whitespace-pre-line">${escapeHtml(q.stem)}</h2>`;
+      let stemHtml = `<h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug whitespace-pre-line dark:text-slate-100">${escapeHtml(q.stem)}</h2>`;
       if (q.matchTable && q.matchTable.length > 0) {
         stemHtml += `
-          <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/70">
+          <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/70">
             <table class="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-800">
                   <th class="py-2.5 px-4 font-extrabold">Column A</th>
                   <th class="py-2.5 px-4 font-extrabold">Column B</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 ${q.matchTable.map(row => `
                   <tr>
-                    <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(row[0])}</td>
-                    <td class="py-2.5 px-4 font-semibold text-indigo-900">${escapeHtml(row[1])}</td>
+                    <td class="py-2.5 px-4 font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(row[0])}</td>
+                    <td class="py-2.5 px-4 font-semibold text-indigo-900 dark:text-indigo-200">${escapeHtml(row[1])}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1859,23 +1854,23 @@
       // Render 4 Clickable Option Cards (A, B, C, D)
       const letters = ['A', 'B', 'C', 'D'];
       const optionsHtml = opts.map((opt, idx) => {
-        let cardStyle = "border-slate-200 bg-slate-50/60 hover:bg-indigo-50/50 hover:border-indigo-500 text-slate-800";
-        let keyBadgeStyle = "bg-white border-slate-300 text-slate-600";
+        let cardStyle = "border-slate-200 bg-slate-50/60 hover:bg-indigo-50/50 hover:border-indigo-500 text-slate-800 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-indigo-950/50 dark:text-slate-100";
+        let keyBadgeStyle = "bg-white border-slate-300 text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400";
         let rightTag = `<span class="ml-auto text-[11px] font-semibold text-slate-400 hidden sm:inline">Press ${idx + 1} or ${letters[idx]}</span>`;
 
         if (isAnswered) {
           rightTag = "";
           if (opt.isCorrect) {
-            cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-500";
+            cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-500 dark:bg-emerald-950";
             keyBadgeStyle = "bg-emerald-600 border-emerald-600 text-white";
-            rightTag = `<span class="ml-auto text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-md shrink-0">✓ Correct</span>`;
+            rightTag = `<span class="ml-auto text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-md shrink-0 dark:text-emerald-300 dark:bg-emerald-900/60">✓ Correct</span>`;
           } else if (idx === chosenIdx && !opt.isCorrect) {
-            cardStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-500";
+            cardStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-500 dark:bg-rose-950";
             keyBadgeStyle = "bg-rose-600 border-rose-600 text-white";
-            rightTag = `<span class="ml-auto text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md shrink-0">✕ Incorrect</span>`;
+            rightTag = `<span class="ml-auto text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md shrink-0 dark:text-rose-300 dark:bg-rose-900/60">✕ Incorrect</span>`;
           } else {
-            cardStyle = "border-slate-200 bg-slate-50/30 text-slate-400 opacity-75";
-            keyBadgeStyle = "bg-slate-100 border-slate-200 text-slate-400";
+            cardStyle = "border-slate-200 bg-slate-50/30 text-slate-400 opacity-75 dark:border-slate-800 dark:bg-slate-950/30";
+            keyBadgeStyle = "bg-slate-100 border-slate-200 text-slate-400 dark:bg-slate-800 dark:border-slate-800";
           }
         }
 
@@ -1903,11 +1898,11 @@
         const isRight = opts[chosenIdx].isCorrect;
         expBox.classList.remove('hidden');
         expBox.className = `mt-6 p-4 sm:p-5 rounded-2xl border ${
-          isRight ? 'bg-emerald-50/80 border-emerald-200' : 'bg-indigo-50/80 border-indigo-200'
+          isRight ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/80 dark:border-emerald-800' : 'bg-indigo-50/80 border-indigo-200 dark:bg-indigo-950/80 dark:border-indigo-800'
         }`;
         const heading = document.getElementById('card-explanation-heading');
         heading.className = `text-xs font-extrabold uppercase tracking-wider mb-1.5 ${
-          isRight ? 'text-emerald-800' : 'text-indigo-800'
+          isRight ? 'text-emerald-800 dark:text-emerald-200' : 'text-indigo-800 dark:text-indigo-200'
         }`;
         heading.textContent = isRight
           ? '✓ Correct! Explanation & Concept Note'
@@ -2049,12 +2044,12 @@
           const uPct = Math.round((s.correct / s.total) * 100);
           const barColor = uPct >= 75 ? 'bg-emerald-500' : uPct >= 40 ? 'bg-amber-500' : 'bg-rose-500';
           return `
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-              <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 dark:bg-slate-950 dark:border-slate-800">
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-1.5 dark:text-slate-100">
                 <span>${unitTitles[u]}</span>
                 <span>${s.correct} / ${s.total} (${uPct}%)</span>
               </div>
-              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden dark:bg-slate-700">
                 <div class="${barColor} h-full rounded-full" style="width: ${uPct}%"></div>
               </div>
             </div>
@@ -2069,30 +2064,30 @@
       // Populate Expandable Review All List
       document.getElementById('rep-review-all-list').innerHTML = reviewRows.map(r => {
         const badge = r.status === 'correct'
-          ? `<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-md">✓ Correct (+2M)</span>`
+          ? `<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-md dark:text-emerald-300 dark:bg-emerald-900/60">✓ Correct (+2M)</span>`
           : r.status === 'wrong'
-          ? `<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md">✕ Incorrect (0M)</span>`
-          : `<span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Unanswered</span>`;
+          ? `<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md dark:text-rose-300 dark:bg-rose-900/60">✕ Incorrect (0M)</span>`
+          : `<span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md dark:text-amber-200 dark:bg-amber-900/60">Unanswered</span>`;
 
         return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2.5 dark:bg-slate-900 dark:border-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md">Q${r.num} • ${escapeHtml(r.q.source)}</span>
-                <span class="text-xs font-semibold text-slate-500">${escapeHtml(r.q.unitName)}</span>
+                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md dark:text-indigo-300 dark:bg-indigo-950">Q${r.num} • ${escapeHtml(r.q.source)}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(r.q.unitName)}</span>
               </div>
               ${badge}
             </div>
-            <p class="text-sm sm:text-base font-bold text-slate-900 whitespace-pre-line">${escapeHtml(r.q.stem)}</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 whitespace-pre-line dark:text-slate-100">${escapeHtml(r.q.stem)}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
-              <div class="p-2.5 rounded-xl ${r.status === 'correct' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'} border">
+              <div class="p-2.5 rounded-xl ${r.status === 'correct' ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-200'} border dark:border-emerald-800 dark:border-rose-800">
                 <strong>Your Choice:</strong> ${escapeHtml(r.userText)}
               </div>
-              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200">
                 <strong>Correct Answer:</strong> ${escapeHtml(r.correctText)}
               </div>
             </div>
-            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 dark:text-slate-400 dark:bg-slate-950 dark:border-slate-800">
               <strong>Explanation:</strong> ${escapeHtml(r.q.explanation)}
             </p>
           </div>
@@ -2186,10 +2181,10 @@
 
       if (!newOnly) {
         btnAll.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition";
-        btnNew.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        btnNew.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700";
       } else {
         btnNew.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition";
-        btnAll.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        btnAll.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700";
       }
       renderSubjectiveList();
     }
@@ -2199,22 +2194,22 @@
       container.innerHTML = SUBJECTIVE_BANK.map(group => {
         const items = group.items.filter(item => !subNewOnly || !item.isOld);
         return `
-          <div class="border border-slate-200 rounded-2xl overflow-hidden">
-            <div class="bg-slate-100 px-5 py-3.5 border-b border-slate-200">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(group.unitTitle)}</h3>
+          <div class="border border-slate-200 rounded-2xl overflow-hidden dark:border-slate-800">
+            <div class="bg-slate-100 px-5 py-3.5 border-b border-slate-200 dark:bg-slate-800 dark:border-slate-800">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">${escapeHtml(group.unitTitle)}</h3>
             </div>
-            <div class="divide-y divide-slate-100 bg-white">
+            <div class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
               ${items.map(item => `
                 <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${escapeHtml(item.text)}</p>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed dark:text-slate-100">${escapeHtml(item.text)}</p>
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${
                       item.isOld
-                        ? 'bg-amber-50 text-amber-800 border-amber-200'
-                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    }">${item.isOld ? 'Old 2018304 Only' : 'T2418304 Match'}</span>
-                    <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${escapeHtml(item.freq)}</span>
-                    <span class="text-xs font-extrabold ${item.marks === '6M' ? 'bg-slate-900 text-white' : 'bg-indigo-100 text-indigo-700'} px-2.5 py-1 rounded-lg">${escapeHtml(item.marks)}</span>
+                        ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
+                    } dark:text-amber-200 dark:text-emerald-300">${item.isOld ? 'Old 2018304 Only' : 'T2418304 Match'}</span>
+                    <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg dark:bg-slate-800 dark:text-slate-300">${escapeHtml(item.freq)}</span>
+                    <span class="text-xs font-extrabold ${item.marks === '6M' ? 'bg-slate-900 text-white' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300'} px-2.5 py-1 rounded-lg">${escapeHtml(item.marks)}</span>
                   </div>
                 </div>
               `).join('')}

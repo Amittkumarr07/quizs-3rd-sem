@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/shared.css">
+    <script src="assets/theme.js"></script>
     <title>SBTE Bihar Sem-III: Quiz Portal</title>
     <!-- Same stack as the quiz pages: Tailwind, Inter, Font Awesome -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,14 +16,11 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
                     <i class="fa-solid fa-graduation-cap text-xl"></i>
@@ -32,18 +31,18 @@
                 </div>
             </div>
             <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                <i id="theme-icon" class="fa-solid fa-sun"></i>
+                <i data-theme-icon class="fa-solid fa-sun text-amber-400"></i>
             </button>
         </div>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div class="mb-8">
             <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Choose a subject</h2>
             <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-xl">Objective quizzes for your Semester 3 exams. Pick a subject to start practising.</p>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <a href="quizs/dsa.html" class="group block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-lg transition">
                 <div class="flex items-start justify-between gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
@@ -91,25 +90,22 @@
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Digital Electronics &amp; Microprocessor exam prep</p>
                 <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">Start quiz <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i></span>
             </a>
+            <a href="quizs/python.html" class="group block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-lg transition">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                        <i class="fa-brands fa-python text-xl"></i>
+                    </div>
+                    <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">T2418305</span>
+                </div>
+                <h3 class="mt-4 text-lg font-bold">Python Programming</h3>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Python Programming exam prep</p>
+                <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">Start quiz <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i></span>
+            </a>
         </div>
     </main>
 
     <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-sm text-slate-500 dark:text-slate-400">
         All the best for your exams!
     </footer>
-
-    <script>
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const iconEl = document.getElementById('theme-icon');
-            if (htmlEl.classList.contains('dark')) {
-                htmlEl.classList.remove('dark');
-                iconEl.className = 'fa-solid fa-moon text-slate-700';
-            } else {
-                htmlEl.classList.add('dark');
-                iconEl.className = 'fa-solid fa-sun text-amber-400';
-            }
-        }
-    </script>
 </body>
 </html>

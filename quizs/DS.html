@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <script src="../assets/theme.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <title>SBTE Bihar Sem-III: Discrete Structures (T2418303) Exam Prep Portal</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,6 +17,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
+      darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -46,34 +50,28 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- Top Navigation Header -->
-    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-indigo-800/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-                <div class="bg-indigo-600 p-2.5 rounded-xl shadow-inner border border-indigo-400/30 flex-shrink-0">
-                    <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 shrink-0">
+                    <i class="fa-solid fa-diagram-project text-xl"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SBTE Bihar • Diploma CSE</span>
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Sem-III OBE Syllabus</span>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">T2418303</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Diploma CSE / AIML • Sem-III</span>
                     </div>
-                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 text-white">
-                        Discrete Structures <span class="text-indigo-300">(T2418303)</span> Exam Prep Portal
-                    </h1>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Discrete Structures Exam Prep Portal</h1>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <button onclick="openPatternModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-medium text-indigo-100 transition border border-white/10">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                    <span>Syllabus Audit & Pattern</span>
-                </button>
-                <button onclick="resetToDashboard()" id="headerHomeBtn" class="hidden flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition shadow-sm">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Dashboard</span>
-                </button>
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <button onclick="openPatternModal()" class="px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-500 dark:text-emerald-400"></i><span class="hidden md:inline">Syllabus Audit &amp; Pattern</span></button>
+                <button onclick="resetToDashboard()" id="headerHomeBtn" class="hidden px-3 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition shadow-sm flex items-center gap-2"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></button>
+                <a href="../index.html" title="All subjects" class="h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex items-center gap-2 text-sm font-semibold"><i class="fa-solid fa-house"></i><span class="hidden sm:inline">Home</span></a>
+                <button type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><i data-theme-icon class="fa-solid fa-sun text-amber-400"></i></button>
             </div>
         </div>
     </header>
@@ -87,66 +85,66 @@
             <!-- Stats Overview Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 <!-- Card 1 -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition dark:bg-slate-900 dark:border-slate-800/80">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 dark:bg-indigo-950 dark:text-indigo-400">
                         <i data-lucide="database" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">T2418303 Question Bank</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">T2418303 Question Bank</p>
                         <div class="flex items-baseline gap-2 mt-0.5">
-                            <span class="text-2xl font-extrabold text-slate-900">50</span>
-                            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">100% Verified</span>
+                            <span class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">50</span>
+                            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60 dark:text-emerald-300 dark:bg-emerald-950 dark:border-emerald-800/60">100% Verified</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition dark:bg-slate-900 dark:border-slate-800/80">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 dark:bg-emerald-950 dark:text-emerald-400">
                         <i data-lucide="layers" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">PYQs vs. OBE Model</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">PYQs vs. OBE Model</p>
                         <div class="flex items-baseline gap-2 mt-0.5">
-                            <span class="text-2xl font-extrabold text-slate-900">30</span>
-                            <span class="text-xs font-medium text-slate-500">PYQs +</span>
-                            <span class="text-lg font-bold text-emerald-600">20</span>
-                            <span class="text-xs font-medium text-slate-500">OBE</span>
+                            <span class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">30</span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">PYQs +</span>
+                            <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">20</span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">OBE</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition dark:bg-slate-900 dark:border-slate-800/80">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0 dark:bg-amber-950 dark:text-amber-400">
                         <i data-lucide="trophy" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Best Exam Score</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Best Exam Score</p>
                         <div class="flex items-baseline gap-2 mt-0.5">
-                            <span id="statBestScore" class="text-2xl font-extrabold text-slate-900">--</span>
-                            <span id="statBestSub" class="text-xs font-medium text-slate-500">No attempts yet</span>
+                            <span id="statBestScore" class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">--</span>
+                            <span id="statBestSub" class="text-xs font-medium text-slate-500 dark:text-slate-400">No attempts yet</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Card 4 -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition dark:bg-slate-900 dark:border-slate-800/80">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 dark:bg-purple-950 dark:text-purple-400">
                         <i data-lucide="target" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Syllabus Mastery</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Syllabus Mastery</p>
                         <div class="flex items-baseline gap-2 mt-0.5">
-                            <span id="statMastery" class="text-2xl font-extrabold text-slate-900">0%</span>
-                            <span id="statAttemptedCount" class="text-xs font-medium text-slate-500">0/50 Solved</span>
+                            <span id="statMastery" class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">0%</span>
+                            <span id="statAttemptedCount" class="text-xs font-medium text-slate-500 dark:text-slate-400">0/50 Solved</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Configuration Panel -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden dark:bg-slate-900 dark:border-slate-800">
                 <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i>
@@ -158,48 +156,48 @@
                 <div class="p-6 sm:p-8 space-y-7">
                     <!-- Step 1: Select Quiz Mode -->
                     <div>
-                        <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">1</span>
+                        <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2 dark:text-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold dark:bg-indigo-900/60 dark:text-indigo-300">1</span>
                             Choose Quiz Mode
                         </label>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <!-- Practice Mode -->
-                            <div onclick="selectMode('practice')" id="modeCard-practice" class="cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative">
+                            <div onclick="selectMode('practice')" id="modeCard-practice" class="cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative dark:bg-indigo-950/50">
                                 <div class="flex items-start justify-between">
                                     <div class="flex items-center gap-3">
                                         <div class="p-2.5 rounded-lg bg-indigo-600 text-white">
                                             <i data-lucide="book-open-check" class="w-5 h-5"></i>
                                         </div>
                                         <div>
-                                            <h3 class="font-bold text-slate-900">Practice Mode</h3>
-                                            <p class="text-xs font-medium text-indigo-700">Self-Paced Learning</p>
+                                            <h3 class="font-bold text-slate-900 dark:text-slate-100">Practice Mode</h3>
+                                            <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300">Self-Paced Learning</p>
                                         </div>
                                     </div>
                                     <span id="modeCheck-practice" class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center">
                                         <i data-lucide="check" class="w-3.5 h-3.5"></i>
                                     </span>
                                 </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed dark:text-slate-400">
                                     Instant answer validation after every selection with detailed step-by-step mathematical explanations and Bloom's Taxonomy tags. No time limit.
                                 </p>
                             </div>
 
                             <!-- Exam Simulation Mode -->
-                            <div onclick="selectMode('exam')" id="modeCard-exam" class="cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative">
+                            <div onclick="selectMode('exam')" id="modeCard-exam" class="cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative dark:border-slate-800 dark:hover:border-indigo-700 dark:bg-slate-900">
                                 <div class="flex items-start justify-between">
                                     <div class="flex items-center gap-3">
                                         <div class="p-2.5 rounded-lg bg-emerald-600 text-white">
                                             <i data-lucide="timer" class="w-5 h-5"></i>
                                         </div>
                                         <div>
-                                            <h3 class="font-bold text-slate-900">Exam Simulation Mode</h3>
-                                            <p class="text-xs font-medium text-emerald-700">SBTE Group-A Mock (20 Marks)</p>
+                                            <h3 class="font-bold text-slate-900 dark:text-slate-100">Exam Simulation Mode</h3>
+                                            <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">SBTE Group-A Mock (20 Marks)</p>
                                         </div>
                                     </div>
-                                    <span id="modeCheck-exam" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center">
+                                    <span id="modeCheck-exam" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center dark:border-slate-700">
                                     </span>
                                 </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed dark:text-slate-400">
                                     <strong>20-Minute Countdown Timer</strong> • <strong>10 Questions × 2 Marks = 20 Marks</strong> (2 questions sampled per unit CO1–CO5, matching official SBTE Group-A blueprint).
                                 </p>
                             </div>
@@ -207,21 +205,21 @@
                     </div>
 
                     <!-- Step 2 & 3: Filter Bank & Syllabus Unit (Disabled visually in Exam Simulation Mode) -->
-                    <div id="filterControlsWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+                    <div id="filterControlsWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-slate-100 dark:border-slate-800">
                         <!-- Filter by Question Bank -->
                         <div>
-                            <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">2</span>
+                            <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2 dark:text-slate-100">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold dark:bg-indigo-900/60 dark:text-indigo-300">2</span>
                                 Filter by Question Bank
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                 <button type="button" onclick="selectSource('all')" id="srcBtn-all" class="src-btn px-3.5 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-xs sm:text-sm font-semibold text-center transition shadow-sm">
                                     All Questions (50)
                                 </button>
-                                <button type="button" onclick="selectSource('PYQ')" id="srcBtn-PYQ" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition">
+                                <button type="button" onclick="selectSource('PYQ')" id="srcBtn-PYQ" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-700">
                                     Verified PYQs (30)
                                 </button>
-                                <button type="button" onclick="selectSource('OBE')" id="srcBtn-OBE" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition">
+                                <button type="button" onclick="selectSource('OBE')" id="srcBtn-OBE" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-700">
                                     OBE Samples (20)
                                 </button>
                             </div>
@@ -229,11 +227,11 @@
 
                         <!-- Filter by Syllabus Unit -->
                         <div>
-                            <label for="unitSelect" class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">3</span>
+                            <label for="unitSelect" class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2 dark:text-slate-100">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold dark:bg-indigo-900/60 dark:text-indigo-300">3</span>
                                 Filter by Syllabus Unit (CO1–CO5)
                             </label>
-                            <select id="unitSelect" onchange="updateMatchingCount()" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none transition">
+                            <select id="unitSelect" onchange="updateMatchingCount()" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none transition dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900">
                                 <option value="all">All Units (CO1 – CO5 Complete T2418303 Syllabus)</option>
                                 <option value="CO1">Unit 1 (CO1): Logic & Proof Techniques</option>
                                 <option value="CO2">Unit 2 (CO2): Set Theory & Relations</option>
@@ -245,18 +243,18 @@
                     </div>
 
                     <!-- Exam Mode Notice Banner (Shown only when Exam Mode is active) -->
-                    <div id="examModeNotice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3 text-emerald-900">
-                        <i data-lucide="info" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                    <div id="examModeNotice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200">
+                        <i data-lucide="info" class="w-5 h-5 text-emerald-600 flex-shrink-0 dark:text-emerald-400"></i>
                         <p class="text-xs sm:text-sm">
                             <strong>Exam Simulation Blueprint Active:</strong> Automatically selects <strong>10 balanced MCQs</strong> (2 from each unit CO1–CO5) worth <strong>2 Marks each (Total: 20 Marks)</strong> with a strict <strong>20-minute timer</strong>. Solutions are revealed upon submission.
                         </p>
                     </div>
 
                     <!-- Action Bar -->
-                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="flex items-center gap-2 text-sm text-slate-600">
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 dark:border-slate-800">
+                        <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                             <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                            <span>Selected Pool: <strong id="matchingQuestionsText" class="text-slate-900">50 Questions (100 Marks)</strong></span>
+                            <span>Selected Pool: <strong id="matchingQuestionsText" class="text-slate-900 dark:text-slate-100">50 Questions (100 Marks)</strong></span>
                         </div>
                         <div class="flex items-center gap-3 w-full sm:w-auto">
                             <button type="button" onclick="shuffleAndStart()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition">
@@ -269,13 +267,13 @@
             </div>
 
             <!-- Unit-wise Progress & Syllabus Breakdown -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Syllabus Unit Weightage & Mastery Tracker</h3>
-                        <p class="text-xs text-slate-500">Based on SBTE Bihar T2418303 End-Semester Specification Table (70 Marks Theory)</p>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">Syllabus Unit Weightage & Mastery Tracker</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Based on SBTE Bihar T2418303 End-Semester Specification Table (70 Marks Theory)</p>
                     </div>
-                    <button onclick="clearSavedProgress()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 self-start sm:self-auto">
+                    <button onclick="clearSavedProgress()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 self-start sm:self-auto dark:text-rose-400 dark:hover:text-rose-300">
                         Reset Saved Progress
                     </button>
                 </div>
@@ -289,19 +287,19 @@
         <section id="quizView" class="hidden space-y-6">
             
             <!-- Top Quiz Status Bar -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4 dark:bg-slate-900 dark:border-slate-800">
                 <div class="flex items-center gap-3">
-                    <span id="quizModeBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+                    <span id="quizModeBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
                         Practice Mode
                     </span>
-                    <span class="text-sm font-semibold text-slate-600">
-                        Question <span id="qCurrentNum" class="text-slate-900 font-extrabold">1</span> of <span id="qTotalNum" class="text-slate-900 font-extrabold">50</span>
+                    <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">
+                        Question <span id="qCurrentNum" class="text-slate-900 font-extrabold dark:text-slate-100">1</span> of <span id="qTotalNum" class="text-slate-900 font-extrabold dark:text-slate-100">50</span>
                     </span>
                 </div>
 
                 <!-- Timer (Visible in Exam Mode) -->
-                <div id="examTimerBox" class="hidden flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm">
-                    <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                <div id="examTimerBox" class="hidden flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm dark:bg-amber-950 dark:border-amber-800 dark:text-amber-200">
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
                     <span id="timerDisplay">20:00</span>
                 </div>
 
@@ -317,28 +315,28 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 <!-- Question Card -->
-                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col dark:bg-slate-900 dark:border-slate-800">
                     <!-- Question Metadata Header -->
-                    <div class="bg-slate-50 px-5 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="bg-slate-50 px-5 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 dark:bg-slate-950 dark:border-slate-800">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span id="qUnitBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                            <span id="qUnitBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800/70">
                                 Unit 1 • CO1
                             </span>
-                            <span id="qSourceBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200/80 text-slate-700">
+                            <span id="qSourceBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200/80 text-slate-700 dark:bg-slate-700/80 dark:text-slate-300">
                                 [2024 Regular]
                             </span>
-                            <span id="qBloomBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200/70">
+                            <span id="qBloomBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200/70 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800/70">
                                 BL1: Remember
                             </span>
                         </div>
-                        <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                        <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950 dark:border-emerald-800">
                             +2 Marks
                         </span>
                     </div>
 
                     <!-- Question Body -->
                     <div class="p-5 sm:p-7 space-y-6">
-                        <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed math-expr">
+                        <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed math-expr dark:text-slate-100">
                             Loading question...
                         </h2>
 
@@ -348,30 +346,30 @@
                         </div>
 
                         <!-- Instant Explanation Box (Practice Mode) -->
-                        <div id="instantExplanationBox" class="hidden rounded-xl bg-slate-50 border-l-4 border-indigo-600 p-4 sm:p-5 space-y-2 transition-all">
-                            <div class="flex items-center gap-2 font-bold text-sm text-indigo-900">
-                                <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600"></i>
+                        <div id="instantExplanationBox" class="hidden rounded-xl bg-slate-50 border-l-4 border-indigo-600 p-4 sm:p-5 space-y-2 transition-all dark:bg-slate-950">
+                            <div class="flex items-center gap-2 font-bold text-sm text-indigo-900 dark:text-indigo-200">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
                                 <span>Step-by-Step Solution & Concept</span>
                             </div>
-                            <p id="instantExplanationText" class="text-xs sm:text-sm text-slate-700 leading-relaxed math-expr">
+                            <p id="instantExplanationText" class="text-xs sm:text-sm text-slate-700 leading-relaxed math-expr dark:text-slate-300">
                             </p>
                         </div>
                     </div>
 
                     <!-- Bottom Navigation Controls -->
-                    <div class="bg-slate-50 px-5 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="bg-slate-50 px-5 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 dark:bg-slate-950 dark:border-slate-800">
                         <div class="flex items-center gap-2">
-                            <button onclick="prevQuestion()" id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            <button onclick="prevQuestion()" id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300">
                                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
                                 <span>Previous</span>
                             </button>
-                            <button onclick="clearSelection()" id="clearBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs sm:text-sm font-medium transition">
+                            <button onclick="clearSelection()" id="clearBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs sm:text-sm font-medium transition dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-400">
                                 Clear
                             </button>
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button onclick="toggleMarkReview()" id="markReviewBtn" class="px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            <button onclick="toggleMarkReview()" id="markReviewBtn" class="px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 dark:border-amber-700 dark:bg-amber-950 dark:hover:bg-amber-900/60 dark:text-amber-200">
                                 <i data-lucide="bookmark" class="w-4 h-4"></i>
                                 <span id="markReviewText">Mark for Review</span>
                             </button>
@@ -384,23 +382,23 @@
                 </div>
 
                 <!-- Right Sidebar: Question Palette -->
-                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 sticky top-24">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
-                            <i data-lucide="grid" class="w-4 h-4 text-indigo-600"></i>
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 sticky top-24 dark:bg-slate-900 dark:border-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2 dark:text-slate-100">
+                            <i data-lucide="grid" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
                             <span>Question Palette</span>
                         </h3>
-                        <span id="paletteProgressText" class="text-xs font-semibold text-slate-500">0/50 Answered</span>
+                        <span id="paletteProgressText" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/50 Answered</span>
                     </div>
 
                     <!-- Legend -->
-                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 dark:text-slate-400 dark:bg-slate-950 dark:border-slate-800">
                         <div class="flex items-center gap-2">
                             <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
                             <span>Answered</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span>
+                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block dark:bg-slate-700"></span>
                             <span>Unanswered</span>
                         </div>
                         <div class="flex items-center gap-2">
@@ -408,7 +406,7 @@
                             <span>Marked Review</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="w-3.5 h-3.5 rounded ring-2 ring-indigo-600 bg-white inline-block"></span>
+                            <span class="w-3.5 h-3.5 rounded ring-2 ring-indigo-600 bg-white inline-block dark:bg-slate-900"></span>
                             <span>Current</span>
                         </div>
                     </div>
@@ -425,7 +423,7 @@
         <section id="resultsView" class="hidden space-y-8">
             
             <!-- Score Summary Hero Card -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden dark:bg-slate-900 dark:border-slate-800">
                 <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
                     <div class="space-y-2 text-center md:text-left">
                         <span id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -447,30 +445,30 @@
                 </div>
 
                 <!-- 4 KPI Boxes -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
                     <div class="p-6 text-center">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Score (SBTE Scale)</p>
-                        <p class="text-3xl font-extrabold text-indigo-600 mt-1"><span id="resMarksScored">0</span> <span class="text-lg text-slate-400 font-semibold">/ <span id="resTotalMarks">20</span></span></p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Score (SBTE Scale)</p>
+                        <p class="text-3xl font-extrabold text-indigo-600 mt-1 dark:text-indigo-400"><span id="resMarksScored">0</span> <span class="text-lg text-slate-400 font-semibold">/ <span id="resTotalMarks">20</span></span></p>
                     </div>
                     <div class="p-6 text-center">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Accuracy Rate</p>
-                        <p id="resAccuracy" class="text-3xl font-extrabold text-emerald-600 mt-1">0%</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Accuracy Rate</p>
+                        <p id="resAccuracy" class="text-3xl font-extrabold text-emerald-600 mt-1 dark:text-emerald-400">0%</p>
                     </div>
                     <div class="p-6 text-center">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Correct / Wrong</p>
-                        <p class="text-3xl font-extrabold text-slate-900 mt-1"><span id="resCorrectCount" class="text-emerald-600">0</span> <span class="text-slate-300">/</span> <span id="resWrongCount" class="text-rose-600">0</span></p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Correct / Wrong</p>
+                        <p class="text-3xl font-extrabold text-slate-900 mt-1 dark:text-slate-100"><span id="resCorrectCount" class="text-emerald-600 dark:text-emerald-400">0</span> <span class="text-slate-300">/</span> <span id="resWrongCount" class="text-rose-600 dark:text-rose-400">0</span></p>
                     </div>
                     <div class="p-6 text-center">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Unattempted / Time</p>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-1"><span id="resSkippedCount">0</span> <span class="text-sm font-medium text-slate-400">• <span id="resTimeTaken">00:00</span></span></p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unattempted / Time</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-1 dark:text-slate-300"><span id="resSkippedCount">0</span> <span class="text-sm font-medium text-slate-400">• <span id="resTimeTaken">00:00</span></span></p>
                     </div>
                 </div>
             </div>
 
             <!-- Unit-wise Performance Breakdown -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-600"></i>
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5 dark:bg-slate-900 dark:border-slate-800">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 dark:text-slate-100">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
                     <span>Unit-Wise Performance Breakdown (CO1 – CO5)</span>
                 </h3>
                 <div id="unitBreakdownBars" class="space-y-4">
@@ -481,14 +479,14 @@
             <!-- Detailed Solution Review -->
             <div class="space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-600"></i>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 dark:text-slate-100">
+                        <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
                         <span>Detailed Answer Key & Step-by-Step Explanations</span>
                     </h3>
                     <div class="flex items-center gap-2">
                         <button onclick="filterReview('all')" id="revFilter-all" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All</button>
-                        <button onclick="filterReview('wrong')" id="revFilter-wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Incorrect Only</button>
-                        <button onclick="filterReview('correct')" id="revFilter-correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Correct Only</button>
+                        <button onclick="filterReview('wrong')" id="revFilter-wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300">Incorrect Only</button>
+                        <button onclick="filterReview('correct')" id="revFilter-correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300">Correct Only</button>
                     </div>
                 </div>
 
@@ -501,16 +499,16 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p><strong>SBTE Bihar Diploma CSE (Sem-III)</strong> • Subject: Discrete Structures (Course Code: <span class="font-mono font-semibold text-slate-700">T2418303</span>)</p>
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 dark:bg-slate-900 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <p><strong>SBTE Bihar Diploma CSE (Sem-III)</strong> • Subject: Discrete Structures (Course Code: <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">T2418303</span>)</p>
             <p>100% Syllabus-Verified Bank • 30 Validated PYQs + 20 OBE Model MCQs (Zero Out-of-Syllabus Topics)</p>
         </div>
     </footer>
 
     <!-- ==================== MODAL 1: SYLLABUS AUDIT & OBE PATTERN ==================== -->
     <div id="patternModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
                 <div class="flex items-center gap-2.5">
                     <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
@@ -520,30 +518,30 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="p-6 space-y-5 text-sm text-slate-700">
+            <div class="p-6 space-y-5 text-sm text-slate-700 dark:text-slate-300">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-indigo-700 uppercase">Group A (Objective)</p>
-                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">10 × 2 = 20 Marks</p>
-                        <p class="text-xs text-slate-600 mt-1">2 MCQs/Blanks/T-F from each Unit (CO1–CO5). Mandatory.</p>
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5 dark:bg-indigo-950 dark:border-indigo-900">
+                        <p class="text-xs font-bold text-indigo-700 uppercase dark:text-indigo-300">Group A (Objective)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5 dark:text-slate-100">10 × 2 = 20 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1 dark:text-slate-400">2 MCQs/Blanks/T-F from each Unit (CO1–CO5). Mandatory.</p>
                     </div>
-                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-emerald-700 uppercase">Group B (Short Answer)</p>
-                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">5 × 4 = 20 Marks</p>
-                        <p class="text-xs text-slate-600 mt-1">5 questions with internal OR choices across CO1–CO5.</p>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3.5 dark:bg-emerald-950 dark:border-emerald-900">
+                        <p class="text-xs font-bold text-emerald-700 uppercase dark:text-emerald-300">Group B (Short Answer)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5 dark:text-slate-100">5 × 4 = 20 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1 dark:text-slate-400">5 questions with internal OR choices across CO1–CO5.</p>
                     </div>
-                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-amber-700 uppercase">Group C (Long Answer)</p>
-                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">5 × 6 = 30 Marks</p>
-                        <p class="text-xs text-slate-600 mt-1">5 analytical/proof questions with OR choices (BL2–BL3).</p>
+                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5 dark:bg-amber-950 dark:border-amber-900">
+                        <p class="text-xs font-bold text-amber-700 uppercase dark:text-amber-300">Group C (Long Answer)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5 dark:text-slate-100">5 × 6 = 30 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1 dark:text-slate-400">5 analytical/proof questions with OR choices (BL2–BL3).</p>
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="font-bold text-slate-900 mb-2">Syllabus Unit & Bloom's Level Distribution (Total: 70 Marks)</h4>
-                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <h4 class="font-bold text-slate-900 mb-2 dark:text-slate-100">Syllabus Unit & Bloom's Level Distribution (Total: 70 Marks)</h4>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl dark:border-slate-800">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-800">
                                 <tr>
                                     <th class="px-4 py-2.5">Unit & Topic</th>
                                     <th class="px-3 py-2.5">CO</th>
@@ -552,7 +550,7 @@
                                     <th class="px-3 py-2.5">R / U / A Split</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-200">
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                                 <tr>
                                     <td class="px-4 py-2.5 font-semibold">Unit 1: Logic & Proof Techniques</td>
                                     <td class="px-3 py-2.5">CO1</td>
@@ -595,23 +593,23 @@
 
                 <!-- Syllabus Verification Summary -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div class="bg-rose-50/80 p-4 rounded-xl border border-rose-200 space-y-1.5">
-                        <p class="font-bold text-rose-900 flex items-center gap-1.5">
-                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i>
+                    <div class="bg-rose-50/80 p-4 rounded-xl border border-rose-200 space-y-1.5 dark:bg-rose-950/80 dark:border-rose-800">
+                        <p class="font-bold text-rose-900 flex items-center gap-1.5 dark:text-rose-200">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
                             <span>Removed from Old Syllabus (2018301)</span>
                         </p>
-                        <ul class="list-disc pl-5 space-y-1 text-rose-800">
+                        <ul class="list-disc pl-5 space-y-1 text-rose-800 dark:text-rose-200">
                             <li><strong>Probability Theory:</strong> Sample space of coin toss, Conditional probability P(A|B), Independent events P(A∩B), Binomial distribution PMF.</li>
                             <li><strong>Functions:</strong> Injective functions, Domain/Co-domain of functions, Function f(1/x) mappings.</li>
                             <li><strong>Recurrence Relations:</strong> Sequence examples & homogeneous linear recurrence relations.</li>
                         </ul>
                     </div>
-                    <div class="bg-emerald-50/80 p-4 rounded-xl border border-emerald-200 space-y-1.5">
-                        <p class="font-bold text-emerald-900 flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                    <div class="bg-emerald-50/80 p-4 rounded-xl border border-emerald-200 space-y-1.5 dark:bg-emerald-950/80 dark:border-emerald-800">
+                        <p class="font-bold text-emerald-900 flex items-center gap-1.5 dark:text-emerald-200">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
                             <span>Retained & Added in New OBE (T2418303)</span>
                         </p>
-                        <ul class="list-disc pl-5 space-y-1 text-emerald-800">
+                        <ul class="list-disc pl-5 space-y-1 text-emerald-800 dark:text-emerald-200">
                             <li><strong>Retained Core:</strong> Logic & Proofs (CO1), Sets & Relations (CO2), Permutations, Combinations, Pigeonhole & Binomial Theorem (CO3), Graph Theory (CO4).</li>
                             <li><strong>Added in CO3:</strong> Generating Functions (e.g., G(x) = 1/(1−x) for {1, 1, 1, ...}).</li>
                             <li><strong>Added Unit 5 (CO5):</strong> Fuzzy Set Theory (Membership range [0,1], Union max, Intersection min, Complement 1−μ, Height, Applications).</li>
@@ -624,18 +622,18 @@
 
     <!-- ==================== MODAL 2: SUBMIT CONFIRMATION DIALOG ==================== -->
     <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center gap-3 text-amber-600">
-                <div class="p-2.5 rounded-full bg-amber-100">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 dark:bg-slate-900 dark:border-slate-800">
+            <div class="flex items-center gap-3 text-amber-600 dark:text-amber-400">
+                <div class="p-2.5 rounded-full bg-amber-100 dark:bg-amber-900/60">
                     <i data-lucide="alert-triangle" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900">Submit Quiz & View Analytics?</h3>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-slate-100">Submit Quiz & View Analytics?</h3>
             </div>
-            <p id="submitSummaryText" class="text-sm text-slate-600 leading-relaxed">
+            <p id="submitSummaryText" class="text-sm text-slate-600 leading-relaxed dark:text-slate-400">
                 You have answered 0 out of 10 questions. Once submitted, you cannot change your answers.
             </p>
             <div class="flex items-center justify-end gap-3 pt-2">
-                <button onclick="closeSubmitConfirm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                <button onclick="closeSubmitConfirm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
                     Continue Quiz
                 </button>
                 <button onclick="finalizeQuiz()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
@@ -1547,21 +1545,21 @@
             const startLabel = document.getElementById('startQuizBtnLabel');
 
             if (mode === 'practice') {
-                practiceCard.className = "cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative";
-                examCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative";
+                practiceCard.className = "cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative dark:bg-indigo-950/50";
+                examCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative dark:border-slate-800 dark:hover:border-indigo-700 dark:bg-slate-900";
                 practiceCheck.className = "w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center";
                 practiceCheck.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
-                examCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                examCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center dark:border-slate-700";
                 examCheck.innerHTML = '';
                 filterWrapper.classList.remove('opacity-50', 'pointer-events-none');
                 examNotice.classList.add('hidden');
                 startLabel.textContent = "Start Practice Quiz";
             } else {
-                examCard.className = "cursor-pointer rounded-xl border-2 border-emerald-600 bg-emerald-50/40 p-4 sm:p-5 transition relative";
-                practiceCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative";
+                examCard.className = "cursor-pointer rounded-xl border-2 border-emerald-600 bg-emerald-50/40 p-4 sm:p-5 transition relative dark:bg-emerald-950/40";
+                practiceCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative dark:border-slate-800 dark:hover:border-indigo-700 dark:bg-slate-900";
                 examCheck.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center";
                 examCheck.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
-                practiceCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                practiceCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center dark:border-slate-700";
                 practiceCheck.innerHTML = '';
                 filterWrapper.classList.add('opacity-50', 'pointer-events-none');
                 examNotice.classList.remove('hidden');
@@ -1574,7 +1572,7 @@
         function selectSource(src) {
             selectedSource = src;
             document.querySelectorAll('.src-btn').forEach(btn => {
-                btn.className = "src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition";
+                btn.className = "src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-700";
             });
             const activeBtn = document.getElementById(`srcBtn-${src}`);
             activeBtn.className = "src-btn px-3.5 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-xs sm:text-sm font-semibold text-center transition shadow-sm";
@@ -1629,20 +1627,20 @@
                 const info = UNITS[coKey];
 
                 grid.innerHTML += `
-                    <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 flex flex-col justify-between space-y-3">
+                    <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 flex flex-col justify-between space-y-3 dark:border-slate-800 dark:bg-slate-950/70">
                         <div>
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">${info.code} • ${info.co}</span>
-                                <span class="text-xs font-semibold text-slate-500">${info.marks} Marks</span>
+                                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded dark:text-indigo-300 dark:bg-indigo-900/60">${info.code} • ${info.co}</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${info.marks} Marks</span>
                             </div>
-                            <h4 class="text-sm font-bold text-slate-900 mt-2 leading-snug">${info.name}</h4>
+                            <h4 class="text-sm font-bold text-slate-900 mt-2 leading-snug dark:text-slate-100">${info.name}</h4>
                         </div>
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs font-semibold">
-                                <span class="text-slate-500">${unitSolved}/${unitQs.length} Solved</span>
-                                <span class="text-emerald-700">${pct}%</span>
+                                <span class="text-slate-500 dark:text-slate-400">${unitSolved}/${unitQs.length} Solved</span>
+                                <span class="text-emerald-700 dark:text-emerald-300">${pct}%</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden dark:bg-slate-700">
                                 <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                             </div>
                         </div>
@@ -1700,12 +1698,12 @@
             const timerBox = document.getElementById('examTimerBox');
             if (selectedMode === 'exam') {
                 badge.textContent = "Exam Simulation • 20 Marks";
-                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800";
+                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200";
                 timerBox.classList.remove('hidden');
                 startExamTimer(20 * 60);
             } else {
                 badge.textContent = "Practice Mode • Instant Solution";
-                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800";
+                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200";
                 timerBox.classList.add('hidden');
             }
 
@@ -1736,9 +1734,9 @@
             const box = document.getElementById('examTimerBox');
             display.textContent = formatted;
             if (timeRemaining <= 120) {
-                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-mono font-bold text-sm animate-pulse";
+                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-mono font-bold text-sm animate-pulse dark:bg-rose-900/60 dark:border-rose-700 dark:text-rose-200";
             } else {
-                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm";
+                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm dark:bg-amber-950 dark:border-amber-800 dark:text-amber-200";
             }
         }
 
@@ -1761,24 +1759,24 @@
             const isAnswered = chosen !== undefined;
 
             q.options.forEach((optText, optIdx) => {
-                let btnStyle = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-800";
-                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+                let btnStyle = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-indigo-950/30 dark:text-slate-100";
+                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-800";
                 let statusIcon = "";
 
                 if (selectedMode === 'practice' && isAnswered) {
                     if (optIdx === q.correctIndex) {
-                        btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold";
+                        btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold dark:bg-emerald-950";
                         badgeStyle = "bg-emerald-600 text-white border-emerald-600";
-                        statusIcon = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>';
+                        statusIcon = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 dark:text-emerald-400"></i>';
                     } else if (optIdx === chosen && chosen !== q.correctIndex) {
-                        btnStyle = "border-rose-500 bg-rose-50 text-rose-950";
+                        btnStyle = "border-rose-500 bg-rose-50 text-rose-950 dark:bg-rose-950";
                         badgeStyle = "bg-rose-600 text-white border-rose-600";
-                        statusIcon = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 flex-shrink-0"></i>';
+                        statusIcon = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 flex-shrink-0 dark:text-rose-400"></i>';
                     } else {
-                        btnStyle = "border-slate-200 bg-slate-50/60 text-slate-500";
+                        btnStyle = "border-slate-200 bg-slate-50/60 text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400";
                     }
                 } else if (selectedMode === 'exam' && chosen === optIdx) {
-                    btnStyle = "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold ring-1 ring-indigo-600";
+                    btnStyle = "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold ring-1 ring-indigo-600 dark:bg-indigo-950/70";
                     badgeStyle = "bg-indigo-600 text-white border-indigo-600";
                 }
 
@@ -1866,11 +1864,11 @@
 
                 let classes = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ";
                 if (isMarked) {
-                    classes += "bg-amber-400 text-slate-900 ";
+                    classes += "bg-amber-400 text-slate-900 dark:text-slate-100";
                 } else if (isAnswered) {
                     classes += "bg-emerald-600 text-white ";
                 } else {
-                    classes += "bg-slate-100 hover:bg-slate-200 text-slate-700 ";
+                    classes += "bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300";
                 }
 
                 if (isCurrent) {
@@ -1970,10 +1968,10 @@
                 barsContainer.innerHTML += `
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
-                            <span class="text-slate-800">${info.code} (${info.co}): ${info.name}</span>
-                            <span class="text-slate-600">${st.correct}/${st.total} Correct (${pct}%)</span>
+                            <span class="text-slate-800 dark:text-slate-100">${info.code} (${info.co}): ${info.name}</span>
+                            <span class="text-slate-600 dark:text-slate-400">${st.correct}/${st.total} Correct (${pct}%)</span>
                         </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-800">
                             <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
                         </div>
                     </div>
@@ -1992,7 +1990,7 @@
 
         function filterReview(filterType) {
             document.querySelectorAll('.rev-filter-btn').forEach(b => {
-                b.className = "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition";
+                b.className = "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800";
             });
             document.getElementById(`revFilter-${filterType}`).className = "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
 
@@ -2009,43 +2007,43 @@
                 if (filterType === 'wrong' && (isCorrect || isSkipped)) return;
 
                 const statusBadge = isCorrect
-                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+2)</span>'
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">Correct (+2)</span>'
                     : isSkipped
-                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-700">Unattempted (0)</span>'
-                    : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Incorrect (0)</span>';
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Unattempted (0)</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">Incorrect (0)</span>';
 
-                const borderClass = isCorrect ? 'border-emerald-200' : isSkipped ? 'border-slate-200' : 'border-rose-200';
+                const borderClass = isCorrect ? 'border-emerald-200 dark:border-emerald-800' : isSkipped ? 'border-slate-200 dark:border-slate-800' : 'border-rose-200 dark:border-rose-800';
 
                 list.innerHTML += `
-                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border ${borderClass} space-y-3">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border ${borderClass} space-y-3 dark:bg-slate-900">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-500">Q${idx + 1}</span>
-                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${UNITS[q.unit].code} (${q.unit})</span>
-                                <span class="text-xs font-semibold text-slate-500">[${q.yearPaper}]</span>
+                                <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Q${idx + 1}</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${UNITS[q.unit].code} (${q.unit})</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">[${q.yearPaper}]</span>
                             </div>
                             ${statusBadge}
                         </div>
-                        <p class="text-sm sm:text-base font-bold text-slate-900 math-expr">${q.question}</p>
+                        <p class="text-sm sm:text-base font-bold text-slate-900 math-expr dark:text-slate-100">${q.question}</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm">
-                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50 border border-rose-200 text-rose-900 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-200'} dark:border-emerald-800 dark:border-rose-800">
                                 <span class="font-bold block text-xs uppercase opacity-75 mb-0.5">Your Answer:</span>
                                 <span class="math-expr font-semibold">${isSkipped ? 'Not Attempted' : `${letters[chosen]}. ${q.options[chosen]}`}</span>
                             </div>
-                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                                <span class="font-bold block text-xs uppercase text-emerald-700 mb-0.5">Correct Answer:</span>
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 dark:bg-emerald-950 dark:border-emerald-800">
+                                <span class="font-bold block text-xs uppercase text-emerald-700 mb-0.5 dark:text-emerald-300">Correct Answer:</span>
                                 <span class="math-expr font-semibold">${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</span>
                             </div>
                         </div>
-                        <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 border border-slate-200/70 math-expr">
-                            <strong class="text-indigo-900">Explanation:</strong> ${q.explanation}
+                        <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 border border-slate-200/70 math-expr dark:bg-slate-950 dark:text-slate-300 dark:border-slate-800/70">
+                            <strong class="text-indigo-900 dark:text-indigo-200">Explanation:</strong> ${q.explanation}
                         </div>
                     </div>
                 `;
             });
 
             if (list.innerHTML === '') {
-                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">No questions match this filter category.</div>`;
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800">No questions match this filter category.</div>`;
             }
         }
 

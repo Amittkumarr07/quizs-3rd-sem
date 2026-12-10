@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <script src="../assets/theme.js"></script>
     <title>SBTE Bihar – Operating System (T2418302) Quiz Portal</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -80,9 +82,10 @@
                     </button>
                 </div>
 
+                <a href="../index.html" title="All subjects" class="h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex items-center gap-2 text-sm font-semibold"><i class="fa-solid fa-house"></i><span class="hidden sm:inline">Home</span></a>
                 <!-- Theme Toggle -->
                 <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors" title="Toggle Dark/Light Mode">
-                    <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                    <i data-theme-icon class="fa-solid fa-sun text-amber-400"></i>
                 </button>
             </div>
         </div>
@@ -1754,17 +1757,6 @@
         // ============================================================================
         // THEME TOGGLE & KEYBOARD SHORTCUTS
         // ============================================================================
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById('themeIcon');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                icon.className = 'fa-solid fa-moon text-slate-700';
-            } else {
-                html.classList.add('dark');
-                icon.className = 'fa-solid fa-sun text-amber-400';
-            }
-        }
 
         function setupKeyboardShortcuts() {
             window.addEventListener('keydown', (e) => {
