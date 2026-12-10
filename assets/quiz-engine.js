@@ -38,7 +38,7 @@ const TYPES = [...new Set(ALL_QUESTIONS.map(q => q.type))];
 const UNIT_KEYS = Object.keys(UNIT_TITLES).map(Number);
 const TOTAL = ALL_QUESTIONS.length;
 const MARKS = CFG.marksPerQuestion;
-const MOCK_SIZE = UNIT_KEYS.length * CFG.mockPerUnit;
+const MOCK_SIZE = CFG.mockSize || UNIT_KEYS.length * CFG.mockPerUnit;
 const labelOf = (map, key) => (map && map[key]) || key;
 
 function isExamMode() {
@@ -171,11 +171,15 @@ function generateMock10Paper() {
         return;
     }
     const paper = [];
-    UNIT_KEYS.forEach(u => {
-        const unitPool = ALL_QUESTIONS.filter(q => q.unit === u);
-        const shuffled = [...unitPool].sort(() => Math.random() - 0.5);
-        paper.push(...shuffled.slice(0, CFG.mockPerUnit));
-    });
+    if (UNIT_KEYS.length === 0) {
+        paper.push(...[...ALL_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, MOCK_SIZE));
+    } else {
+        // Round-robin across units so every unit is represented, then top up from the whole bank
+        const pools = UNIT_KEYS.map(u => ALL_QUESTIONS.filter(q => q.unit === u).sort(() => Math.random() - 0.5));
+        for (let round = 0; paper.length < MOCK_SIZE && round < 50; round++) {
+            pools.forEach(pool => { if (pool[round] && paper.length < MOCK_SIZE) paper.push(pool[round]); });
+        }
+    }
     filteredQuestions = paper.sort(() => Math.random() - 0.5);
     userAnswers = {};
     currentStreak = 0;
@@ -319,10 +323,12 @@ function renderQuestion() {
     const qObj = filteredQuestions[currentIndex];
     const selected = userAnswers[qObj.id];
     const isAnswered = selected !== undefined;
-    const unitName = UNIT_TITLES[qObj.unit];
+    const unitName = UNIT_TITLES[qObj.unit] || '';
 
     document.getElementById('q-number-badge').textContent = `Q.${currentIndex + 1} / ${filteredQuestions.length} (#${qObj.id})`;
-                            document.getElementById('q-unit-badge').textContent = unitName;
+                            const unitBadge = document.getElementById('q-unit-badge');
+    unitBadge.textContent = unitName || '';
+    unitBadge.classList.toggle('hidden', !unitName);
     document.getElementById('q-text').textContent = qObj.question;
 
     // Category badge colour (palette follows the order categories appear in)
@@ -586,7 +592,7 @@ function showSummaryScreen() {
         const sel = userAnswers[qObj.id];
         const isCorrect = sel === qObj.correct;
         const isUnanswered = sel === undefined;
-        const unitName = UNIT_TITLES[qObj.unit];
+        const unitName = UNIT_TITLES[qObj.unit] || '';
 
         let statusBadge = '';
         if (isUnanswered) {
@@ -605,7 +611,7 @@ function showSummaryScreen() {
                     <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Q.${idx + 1} (#${qObj.id})</span>
                     <span class="text-[11px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-semibold">${qObj.category}</span>
                     <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold">${qObj.type}</span>
-                    <span class="text-[11px] text-slate-500">${unitName}</span>
+                    <span class="text-[11px] text-slate-500">${escapeHtml(unitName)}</span>
                 </div>
                 ${statusBadge}
             </div>
@@ -670,7 +676,7 @@ function renderStudyView() {
 
     const list = filteredQuestions.filter(qObj => {
         if (!query) return true;
-        const unitName = UNIT_TITLES[qObj.unit];
+        const unitName = UNIT_TITLES[qObj.unit] || '';
         return (
             qObj.question.toLowerCase().includes(query) ||
             qObj.explanation.toLowerCase().includes(query) ||
@@ -707,7 +713,7 @@ function renderStudyView() {
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400">${qObj.category}</span>
                         <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">${qObj.type}</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500">Unit ${qObj.unit}</span>
+                        ${unitName ? `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(unitName)}</span>` : ''}
                     </div>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-3">${escapeHtml(qObj.question)}</h4>
@@ -806,6 +812,7 @@ const n = ALL_QUESTIONS.filter(q => q.category === c).length;
 src.appendChild(mk('source-tab', `${c} (${n})`, SRC_OFF, () => setSourceFilter(c), 'data-source', c));
     });
     const units = document.getElementById('unit-tabs');
+    if (UNIT_KEYS.length === 0) document.getElementById('unit-row').classList.add('hidden');
     units.appendChild(mk('unit-tab', `All Units (${TOTAL})`, SUB_ON('unit'), () => setUnitFilter('all'), 'data-unit', 'all'));
     UNIT_KEYS.forEach(u => {
 const n = ALL_QUESTIONS.filter(q => q.unit === u).length;

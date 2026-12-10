@@ -1,4 +1,4 @@
-/* Shared theme for every page: dark by default, remembered across pages. */
+/* Shared theme for every page: light by default, remembered across pages. */
 (function () {
   var KEY = 'sbte-theme';
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -16,7 +16,7 @@
     try { localStorage.setItem(KEY, next); } catch (e) {}
     apply(next);
   };
-  apply(stored() === 'light' ? 'light' : 'dark');            // before first paint
+  apply(stored() === 'dark' ? 'dark' : 'light');            // light by default, before first paint
   document.addEventListener('DOMContentLoaded', function () {
     apply(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   });
