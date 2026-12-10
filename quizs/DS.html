@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTE Bihar Sem-III: Discrete Structures (T2418303) Exam Prep Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for Question Palette & Review */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .math-expr {
+            font-family: 'Cambria Math', 'Times New Roman', 'Inter', serif;
+            letter-spacing: 0.01em;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-indigo-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-indigo-600 p-2.5 rounded-xl shadow-inner border border-indigo-400/30 flex-shrink-0">
+                    <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SBTE Bihar • Diploma CSE</span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Sem-III OBE Syllabus</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 text-white">
+                        Discrete Structures <span class="text-indigo-300">(T2418303)</span> Exam Prep Portal
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openPatternModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-medium text-indigo-100 transition border border-white/10">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Syllabus Audit & Pattern</span>
+                </button>
+                <button onclick="resetToDashboard()" id="headerHomeBtn" class="hidden flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition shadow-sm">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: DASHBOARD & SETUP ==================== -->
+        <section id="dashboardView" class="space-y-8">
+            
+            <!-- Stats Overview Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">T2418303 Question Bank</p>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span class="text-2xl font-extrabold text-slate-900">50</span>
+                            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">100% Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">PYQs vs. OBE Model</p>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span class="text-2xl font-extrabold text-slate-900">30</span>
+                            <span class="text-xs font-medium text-slate-500">PYQs +</span>
+                            <span class="text-lg font-bold text-emerald-600">20</span>
+                            <span class="text-xs font-medium text-slate-500">OBE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Best Exam Score</p>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span id="statBestScore" class="text-2xl font-extrabold text-slate-900">--</span>
+                            <span id="statBestSub" class="text-xs font-medium text-slate-500">No attempts yet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Syllabus Mastery</p>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span id="statMastery" class="text-2xl font-extrabold text-slate-900">0%</span>
+                            <span id="statAttemptedCount" class="text-xs font-medium text-slate-500">0/50 Solved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Panel -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i>
+                        <h2 class="text-base sm:text-lg font-bold">Configure Your Practice or Mock Test</h2>
+                    </div>
+                    <span class="text-xs text-slate-300 hidden sm:inline">Group A Pattern: 2 Marks per MCQ</span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-7">
+                    <!-- Step 1: Select Quiz Mode -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">1</span>
+                            Choose Quiz Mode
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Practice Mode -->
+                            <div onclick="selectMode('practice')" id="modeCard-practice" class="cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2.5 rounded-lg bg-indigo-600 text-white">
+                                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-slate-900">Practice Mode</h3>
+                                            <p class="text-xs font-medium text-indigo-700">Self-Paced Learning</p>
+                                        </div>
+                                    </div>
+                                    <span id="modeCheck-practice" class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                    Instant answer validation after every selection with detailed step-by-step mathematical explanations and Bloom's Taxonomy tags. No time limit.
+                                </p>
+                            </div>
+
+                            <!-- Exam Simulation Mode -->
+                            <div onclick="selectMode('exam')" id="modeCard-exam" class="cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2.5 rounded-lg bg-emerald-600 text-white">
+                                            <i data-lucide="timer" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-slate-900">Exam Simulation Mode</h3>
+                                            <p class="text-xs font-medium text-emerald-700">SBTE Group-A Mock (20 Marks)</p>
+                                        </div>
+                                    </div>
+                                    <span id="modeCheck-exam" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center">
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                    <strong>20-Minute Countdown Timer</strong> • <strong>10 Questions × 2 Marks = 20 Marks</strong> (2 questions sampled per unit CO1–CO5, matching official SBTE Group-A blueprint).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 & 3: Filter Bank & Syllabus Unit (Disabled visually in Exam Simulation Mode) -->
+                    <div id="filterControlsWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+                        <!-- Filter by Question Bank -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">2</span>
+                                Filter by Question Bank
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="selectSource('all')" id="srcBtn-all" class="src-btn px-3.5 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-xs sm:text-sm font-semibold text-center transition shadow-sm">
+                                    All Questions (50)
+                                </button>
+                                <button type="button" onclick="selectSource('PYQ')" id="srcBtn-PYQ" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition">
+                                    Verified PYQs (30)
+                                </button>
+                                <button type="button" onclick="selectSource('OBE')" id="srcBtn-OBE" class="src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition">
+                                    OBE Samples (20)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filter by Syllabus Unit -->
+                        <div>
+                            <label for="unitSelect" class="block text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-extrabold">3</span>
+                                Filter by Syllabus Unit (CO1–CO5)
+                            </label>
+                            <select id="unitSelect" onchange="updateMatchingCount()" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none transition">
+                                <option value="all">All Units (CO1 – CO5 Complete T2418303 Syllabus)</option>
+                                <option value="CO1">Unit 1 (CO1): Logic & Proof Techniques</option>
+                                <option value="CO2">Unit 2 (CO2): Set Theory & Relations</option>
+                                <option value="CO3">Unit 3 (CO3): Combinatorics & Generating Functions</option>
+                                <option value="CO4">Unit 4 (CO4): Graph Theory</option>
+                                <option value="CO5">Unit 5 (CO5): Fuzzy Set Theory</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Exam Mode Notice Banner (Shown only when Exam Mode is active) -->
+                    <div id="examModeNotice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3 text-emerald-900">
+                        <i data-lucide="info" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                        <p class="text-xs sm:text-sm">
+                            <strong>Exam Simulation Blueprint Active:</strong> Automatically selects <strong>10 balanced MCQs</strong> (2 from each unit CO1–CO5) worth <strong>2 Marks each (Total: 20 Marks)</strong> with a strict <strong>20-minute timer</strong>. Solutions are revealed upon submission.
+                        </p>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-sm text-slate-600">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span>Selected Pool: <strong id="matchingQuestionsText" class="text-slate-900">50 Questions (100 Marks)</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <button type="button" onclick="shuffleAndStart()" class="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition">
+                                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                                <span id="startQuizBtnLabel">Start Practice Quiz</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit-wise Progress & Syllabus Breakdown -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Syllabus Unit Weightage & Mastery Tracker</h3>
+                        <p class="text-xs text-slate-500">Based on SBTE Bihar T2418303 End-Semester Specification Table (70 Marks Theory)</p>
+                    </div>
+                    <button onclick="clearSavedProgress()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 self-start sm:self-auto">
+                        Reset Saved Progress
+                    </button>
+                </div>
+                <div id="unitMasteryGrid" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: INTERACTIVE QUIZ ENGINE ==================== -->
+        <section id="quizView" class="hidden space-y-6">
+            
+            <!-- Top Quiz Status Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="quizModeBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+                        Practice Mode
+                    </span>
+                    <span class="text-sm font-semibold text-slate-600">
+                        Question <span id="qCurrentNum" class="text-slate-900 font-extrabold">1</span> of <span id="qTotalNum" class="text-slate-900 font-extrabold">50</span>
+                    </span>
+                </div>
+
+                <!-- Timer (Visible in Exam Mode) -->
+                <div id="examTimerBox" class="hidden flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm">
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                    <span id="timerDisplay">20:00</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openSubmitConfirm()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Submit Quiz</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Quiz Grid: Question Card (Left) + Navigation Palette (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Question Card -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <!-- Question Metadata Header -->
+                    <div class="bg-slate-50 px-5 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="qUnitBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                Unit 1 • CO1
+                            </span>
+                            <span id="qSourceBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200/80 text-slate-700">
+                                [2024 Regular]
+                            </span>
+                            <span id="qBloomBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200/70">
+                                BL1: Remember
+                            </span>
+                        </div>
+                        <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                            +2 Marks
+                        </span>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="p-5 sm:p-7 space-y-6">
+                        <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed math-expr">
+                            Loading question...
+                        </h2>
+
+                        <!-- Options List -->
+                        <div id="optionsContainer" class="space-y-3">
+                            <!-- Options rendered by JS -->
+                        </div>
+
+                        <!-- Instant Explanation Box (Practice Mode) -->
+                        <div id="instantExplanationBox" class="hidden rounded-xl bg-slate-50 border-l-4 border-indigo-600 p-4 sm:p-5 space-y-2 transition-all">
+                            <div class="flex items-center gap-2 font-bold text-sm text-indigo-900">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600"></i>
+                                <span>Step-by-Step Solution & Concept</span>
+                            </div>
+                            <p id="instantExplanationText" class="text-xs sm:text-sm text-slate-700 leading-relaxed math-expr">
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation Controls -->
+                    <div class="bg-slate-50 px-5 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="prevQuestion()" id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                <span>Previous</span>
+                            </button>
+                            <button onclick="clearSelection()" id="clearBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs sm:text-sm font-medium transition">
+                                Clear
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleMarkReview()" id="markReviewBtn" class="px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="bookmark" class="w-4 h-4"></i>
+                                <span id="markReviewText">Mark for Review</span>
+                            </button>
+                            <button onclick="nextQuestion()" id="nextBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                                <span>Next</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Question Palette -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 sticky top-24">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="grid" class="w-4 h-4 text-indigo-600"></i>
+                            <span>Question Palette</span>
+                        </h3>
+                        <span id="paletteProgressText" class="text-xs font-semibold text-slate-500">0/50 Answered</span>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span>
+                            <span>Unanswered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+                            <span>Marked Review</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded ring-2 ring-indigo-600 bg-white inline-block"></span>
+                            <span>Current</span>
+                        </div>
+                    </div>
+
+                    <!-- Numbered Grid -->
+                    <div id="questionPaletteGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1">
+                        <!-- Palette buttons generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: POST-QUIZ ANALYTICS & REVIEW ==================== -->
+        <section id="resultsView" class="hidden space-y-8">
+            
+            <!-- Score Summary Hero Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center md:text-left">
+                        <span id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            Assessment Complete
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Performance Analytics Report</h2>
+                        <p id="resultSubtitle" class="text-sm text-indigo-200">SBTE Bihar Discrete Structures (T2418303) • Group-A Weightage (2 Marks/Q)</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="retakeSameQuiz()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Retake Quiz</span>
+                        </button>
+                        <button onclick="resetToDashboard()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-sm font-extrabold shadow-lg transition flex items-center gap-2">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            <span>Back to Portal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Boxes -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                    <div class="p-6 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Score (SBTE Scale)</p>
+                        <p class="text-3xl font-extrabold text-indigo-600 mt-1"><span id="resMarksScored">0</span> <span class="text-lg text-slate-400 font-semibold">/ <span id="resTotalMarks">20</span></span></p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Accuracy Rate</p>
+                        <p id="resAccuracy" class="text-3xl font-extrabold text-emerald-600 mt-1">0%</p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Correct / Wrong</p>
+                        <p class="text-3xl font-extrabold text-slate-900 mt-1"><span id="resCorrectCount" class="text-emerald-600">0</span> <span class="text-slate-300">/</span> <span id="resWrongCount" class="text-rose-600">0</span></p>
+                    </div>
+                    <div class="p-6 text-center">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Unattempted / Time</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-1"><span id="resSkippedCount">0</span> <span class="text-sm font-medium text-slate-400">• <span id="resTimeTaken">00:00</span></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit-wise Performance Breakdown -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-600"></i>
+                    <span>Unit-Wise Performance Breakdown (CO1 – CO5)</span>
+                </h3>
+                <div id="unitBreakdownBars" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Detailed Solution Review -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-600"></i>
+                        <span>Detailed Answer Key & Step-by-Step Explanations</span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <button onclick="filterReview('all')" id="revFilter-all" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All</button>
+                        <button onclick="filterReview('wrong')" id="revFilter-wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Incorrect Only</button>
+                        <button onclick="filterReview('correct')" id="revFilter-correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700">Correct Only</button>
+                    </div>
+                </div>
+
+                <div id="detailedReviewList" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p><strong>SBTE Bihar Diploma CSE (Sem-III)</strong> • Subject: Discrete Structures (Course Code: <span class="font-mono font-semibold text-slate-700">T2418303</span>)</p>
+            <p>100% Syllabus-Verified Bank • 30 Validated PYQs + 20 OBE Model MCQs (Zero Out-of-Syllabus Topics)</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: SYLLABUS AUDIT & OBE PATTERN ==================== -->
+    <div id="patternModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-bold text-base sm:text-lg">T2418303 Syllabus Audit & OBE Exam Pattern</h3>
+                </div>
+                <button onclick="closePatternModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 text-sm text-slate-700">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-indigo-700 uppercase">Group A (Objective)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">10 × 2 = 20 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1">2 MCQs/Blanks/T-F from each Unit (CO1–CO5). Mandatory.</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-emerald-700 uppercase">Group B (Short Answer)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">5 × 4 = 20 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1">5 questions with internal OR choices across CO1–CO5.</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-amber-700 uppercase">Group C (Long Answer)</p>
+                        <p class="text-lg font-extrabold text-slate-900 mt-0.5">5 × 6 = 30 Marks</p>
+                        <p class="text-xs text-slate-600 mt-1">5 analytical/proof questions with OR choices (BL2–BL3).</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-2">Syllabus Unit & Bloom's Level Distribution (Total: 70 Marks)</h4>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-2.5">Unit & Topic</th>
+                                    <th class="px-3 py-2.5">CO</th>
+                                    <th class="px-3 py-2.5">Hours</th>
+                                    <th class="px-3 py-2.5">Total Marks</th>
+                                    <th class="px-3 py-2.5">R / U / A Split</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="px-4 py-2.5 font-semibold">Unit 1: Logic & Proof Techniques</td>
+                                    <td class="px-3 py-2.5">CO1</td>
+                                    <td class="px-3 py-2.5">10</td>
+                                    <td class="px-3 py-2.5 font-bold">14</td>
+                                    <td class="px-3 py-2.5">4 / 4 / 6</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-semibold">Unit 2: Set Theory & Relations</td>
+                                    <td class="px-3 py-2.5">CO2</td>
+                                    <td class="px-3 py-2.5">08</td>
+                                    <td class="px-3 py-2.5 font-bold">13</td>
+                                    <td class="px-3 py-2.5">5 / 4 / 4</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-semibold">Unit 3: Combinatorics & Generating Functions</td>
+                                    <td class="px-3 py-2.5">CO3</td>
+                                    <td class="px-3 py-2.5">12</td>
+                                    <td class="px-3 py-2.5 font-bold">18</td>
+                                    <td class="px-3 py-2.5">4 / 6 / 8</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-semibold">Unit 4: Graph Theory</td>
+                                    <td class="px-3 py-2.5">CO4</td>
+                                    <td class="px-3 py-2.5">12</td>
+                                    <td class="px-3 py-2.5 font-bold">16</td>
+                                    <td class="px-3 py-2.5">4 / 6 / 6</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 font-semibold">Unit 5: Fuzzy Set Theory</td>
+                                    <td class="px-3 py-2.5">CO5</td>
+                                    <td class="px-3 py-2.5">06</td>
+                                    <td class="px-3 py-2.5 font-bold">09</td>
+                                    <td class="px-3 py-2.5">3 / 4 / 2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Syllabus Verification Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-rose-50/80 p-4 rounded-xl border border-rose-200 space-y-1.5">
+                        <p class="font-bold text-rose-900 flex items-center gap-1.5">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i>
+                            <span>Removed from Old Syllabus (2018301)</span>
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1 text-rose-800">
+                            <li><strong>Probability Theory:</strong> Sample space of coin toss, Conditional probability P(A|B), Independent events P(A∩B), Binomial distribution PMF.</li>
+                            <li><strong>Functions:</strong> Injective functions, Domain/Co-domain of functions, Function f(1/x) mappings.</li>
+                            <li><strong>Recurrence Relations:</strong> Sequence examples & homogeneous linear recurrence relations.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50/80 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                        <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Retained & Added in New OBE (T2418303)</span>
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1 text-emerald-800">
+                            <li><strong>Retained Core:</strong> Logic & Proofs (CO1), Sets & Relations (CO2), Permutations, Combinations, Pigeonhole & Binomial Theorem (CO3), Graph Theory (CO4).</li>
+                            <li><strong>Added in CO3:</strong> Generating Functions (e.g., G(x) = 1/(1−x) for {1, 1, 1, ...}).</li>
+                            <li><strong>Added Unit 5 (CO5):</strong> Fuzzy Set Theory (Membership range [0,1], Union max, Intersection min, Complement 1−μ, Height, Applications).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: SUBMIT CONFIRMATION DIALOG ==================== -->
+    <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3 text-amber-600">
+                <div class="p-2.5 rounded-full bg-amber-100">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Submit Quiz & View Analytics?</h3>
+            </div>
+            <p id="submitSummaryText" class="text-sm text-slate-600 leading-relaxed">
+                You have answered 0 out of 10 questions. Once submitted, you cannot change your answers.
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSubmitConfirm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                    Continue Quiz
+                </button>
+                <button onclick="finalizeQuiz()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                    Yes, Submit Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC & QUESTION BANK ==================== -->
+    <script>
+        // Unit Metadata mapped strictly to T2418303 CO1-CO5
+        const UNITS = {
+            CO1: { num: 1, code: "Unit 1", co: "CO1", name: "Logic & Proof Techniques", marks: 14 },
+            CO2: { num: 2, code: "Unit 2", co: "CO2", name: "Set Theory & Relations", marks: 13 },
+            CO3: { num: 3, code: "Unit 3", co: "CO3", name: "Combinatorics & Generating Functions", marks: 18 },
+            CO4: { num: 4, code: "Unit 4", co: "CO4", name: "Graph Theory", marks: 16 },
+            CO5: { num: 5, code: "Unit 5", co: "CO5", name: "Fuzzy Set Theory", marks: 9 }
+        };
+
+        const UNIT_KEYS = ["CO1", "CO2", "CO3", "CO4", "CO5"];
+
+        // 100% Syllabus-Verified 50-Question Bank (30 Validated PYQs + 20 New OBE Sample MCQs)
+        // Zero Probability, Recurrence Relation, or Function questions remain.
+        const QUESTION_BANK = [
+            // ================= UNIT 1: LOGIC & PROOF TECHNIQUES (CO1) =================
+            // --- Verified PYQs (7) ---
+            {
+                id: 1,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "In propositional logic, a statement that is either true or false, but not both, is called a:",
+                options: ["Proposition", "Predicate", "Equivalence", "Quantifier"],
+                correctIndex: 0,
+                explanation: "By definition in Unit 1.1 (Propositional Logic), a proposition is a declarative sentence that has a definite truth value—either True (T) or False (F), but never both simultaneously."
+            },
+            {
+                id: 2,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "What is a predicate in logic?",
+                options: [
+                    "A logical connective such as ∧ or ∨",
+                    "A symbolic representation of a constant number",
+                    "A statement that depends on a variable and becomes a proposition upon substitution",
+                    "A compound tautology"
+                ],
+                correctIndex: 2,
+                explanation: "In Unit 1.2 (Predicate Logic), a predicate P(x) is a statement containing one or more variables (e.g., 'x > 5'). It has no truth value until specific values are assigned to the variables."
+            },
+            {
+                id: 3,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL2",
+                question: "The negation of the quantified statement \"For all positive integers x, we have x − 3 > 9\" is:",
+                options: [
+                    "For all positive integers x, x − 3 < 9",
+                    "For all positive integers x, x − 3 = 9",
+                    "There exists a positive integer x such that x − 3 ≤ 9",
+                    "There exists a positive integer x such that x − 3 ≥ 9"
+                ],
+                correctIndex: 2,
+                explanation: "By De Morgan's Law for quantifiers, ¬(∀x P(x)) ≡ ∃x ¬P(x). The negation of '>' is '≤', so '∀x (x − 3 > 9)' negates to '∃x (x − 3 ≤ 9)'."
+            },
+            {
+                id: 4,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "The contrapositive of the conditional statement \"A → B\" is:",
+                options: ["B → A", "¬A → ¬B", "¬B → ¬A", "A → ¬B"],
+                correctIndex: 2,
+                explanation: "For an implication p → q, the converse is q → p, the inverse is ¬p → ¬q, and the contrapositive (which is logically equivalent to p → q) is ¬q → ¬p (or ¬B → ¬A)."
+            },
+            {
+                id: 5,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL2",
+                question: "Which of the following is logically equivalent to ¬(p ∧ q)?",
+                options: ["¬p ∨ ¬q", "¬p ∧ ¬q", "¬p ∨ q", "p ∨ q"],
+                correctIndex: 0,
+                explanation: "According to De Morgan's Law in propositional logic, the negation of a conjunction is the disjunction of the negations: ¬(p ∧ q) ≡ ¬p ∨ ¬q."
+            },
+            {
+                id: 6,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "If p is True and q is False, the truth value of p ∧ q is:",
+                options: ["True", "False", "Undetermined", "None of these"],
+                correctIndex: 1,
+                explanation: "The conjunction (AND) operator p ∧ q is True only when both p and q are True. Since q is False, p ∧ q evaluates to False."
+            },
+            {
+                id: 7,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "The negation of \"All integers are even\" is \"Some integers are odd.\" This statement is:",
+                options: ["True", "False", "Partially True", "Cannot be determined"],
+                correctIndex: 0,
+                explanation: "True. Let E(x) be 'x is even'. ¬(∀x E(x)) ≡ ∃x ¬E(x). Since an integer that is not even is odd, 'There exists an integer that is odd' (Some integers are odd) is the exact logical negation."
+            },
+            {
+                id: 8,
+                source: "PYQ",
+                yearPaper: "2018301 • 2025 Supp (Syllabus Verified)",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL1",
+                question: "A proposition that is always False regardless of the truth values of its component variables is called a:",
+                options: ["Contingency", "Tautology", "Contradiction", "Equivalence"],
+                correctIndex: 2,
+                explanation: "A Contradiction always evaluates to False (e.g., p ∧ ¬p). A Tautology is always True, and a Contingency can be either True or False."
+            },
+
+            // --- New OBE Sample MCQs for CO1 (4) ---
+            {
+                id: 9,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL2",
+                question: "The conditional implication p → q is logically equivalent to which of the following compound propositions?",
+                options: ["¬p ∨ q", "p ∨ ¬q", "¬p ∧ q", "p → ¬q"],
+                correctIndex: 0,
+                explanation: "By the conditional identity law, p → q is False only when p is True and q is False, which matches the exact truth table of ¬p ∨ q."
+            },
+            {
+                id: 10,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL3",
+                question: "Which rule of inference is represented by the valid argument form: [(p → q) ∧ p] → q?",
+                options: ["Modus Tollens", "Modus Ponens", "Hypothetical Syllogism", "Disjunctive Syllogism"],
+                correctIndex: 1,
+                explanation: "Modus Ponens (Law of Detachment) states that if 'p implies q' is true and 'p' is true, then 'q' must also be true."
+            },
+            {
+                id: 11,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL3",
+                question: "What is the truth value of (p ∨ ¬q) → (p ∧ q) when p = False and q = False?",
+                options: ["True", "False", "Contingent", "Undefined"],
+                correctIndex: 1,
+                explanation: "Substitute p = F, q = F: Antecedent (F ∨ ¬F) = (F ∨ T) = True. Consequent (F ∧ F) = False. Since True → False evaluates to False, the answer is False."
+            },
+            {
+                id: 12,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO1",
+                unitTitle: "Logic & Proof Techniques",
+                bl: "BL2",
+                question: "In Proof by Mathematical Induction, after establishing the base case P(1) is true, the inductive step requires proving:",
+                options: [
+                    "P(k) is true for all integers k",
+                    "P(k + 1) is true unconditionally",
+                    "If P(k) is true, then P(k + 1) is true for any arbitrary integer k ≥ 1",
+                    "P(k − 1) implies P(k + 1)"
+                ],
+                correctIndex: 2,
+                explanation: "Mathematical induction consists of two steps: (1) Base Case P(1), and (2) Inductive Step: proving the conditional statement ∀k ≥ 1 [P(k) → P(k + 1)]."
+            },
+
+            // ================= UNIT 2: SET THEORY & RELATIONS (CO2) =================
+            // --- Verified PYQs (9) ---
+            {
+                id: 13,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "The symmetric difference of sets A and B, denoted by A Δ B, includes:",
+                options: [
+                    "Elements common to both A and B",
+                    "Elements in A or in B, but not in both: (A − B) ∪ (B − A)",
+                    "Elements in B only",
+                    "All elements in the universal set U"
+                ],
+                correctIndex: 1,
+                explanation: "Symmetric difference A Δ B = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B), containing elements belonging to either A or B exclusively."
+            },
+            {
+                id: 14,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "In set theory, the symbol ∪ represents:",
+                options: ["Intersection", "Union", "Complementation", "Cartesian Product"],
+                correctIndex: 1,
+                explanation: "The symbol ∪ denotes Set Union (A ∪ B = {x | x ∈ A or x ∈ B}), while ∩ denotes Intersection."
+            },
+            {
+                id: 15,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "What is the result of the set operation A − B?",
+                options: [
+                    "Elements common to both A and B",
+                    "Elements in A that are not in B",
+                    "Elements in B that are not in A",
+                    "All elements in A and B combined"
+                ],
+                correctIndex: 1,
+                explanation: "Set difference A − B = {x | x ∈ A and x ∉ B}. It consists of elements belonging to A after removing any elements present in B."
+            },
+            {
+                id: 16,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "What is the power set P(S) of a set S?",
+                options: [
+                    "The set of all elements in S",
+                    "The set of all subsets of S",
+                    "The set of S and its complement",
+                    "The Cartesian product S × S"
+                ],
+                correctIndex: 1,
+                explanation: "The power set P(S) is the collection of all possible subsets of S, including the empty set ϕ and S itself."
+            },
+            {
+                id: 17,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "If A = {a, b, c}, then the number of elements in the power set P(A) is:",
+                options: ["3", "5", "8", "9"],
+                correctIndex: 2,
+                explanation: "If a set has n elements, its power set has 2ⁿ elements. Here |A| = 3, so |P(A)| = 2³ = 8."
+            },
+            {
+                id: 18,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL2",
+                question: "If R = {(1, 2), (2, 3), (1, 3)} on the set A = {1, 2, 3}, then R is:",
+                options: ["Reflexive", "Symmetric", "Transitive", "All of the above"],
+                correctIndex: 2,
+                explanation: "R is not reflexive (missing (1,1), (2,2), (3,3)) and not symmetric (missing (2,1)). However, since (1,2) ∈ R and (2,3) ∈ R implies (1,3) ∈ R, R is Transitive."
+            },
+            {
+                id: 19,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "If set A has 5 elements, then the number of elements in P(A) will be:",
+                options: ["5", "10", "16", "32"],
+                correctIndex: 3,
+                explanation: "For |A| = 5, the cardinality of the power set is |P(A)| = 2⁵ = 32."
+            },
+            {
+                id: 20,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "The cardinality of the set {x : x is a vowel in MATHEMATICS} is:",
+                options: ["3", "8", "11", "13"],
+                correctIndex: 0,
+                explanation: "The vowels in 'MATHEMATICS' are A, E, A, I. Since sets only contain distinct elements, the set is {A, E, I}, so its cardinality is 3."
+            },
+            {
+                id: 21,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL2",
+                question: "If U = {1, 2, 3, 4, 5, 6, 7}, A = {1, 2, 3, 4}, and B = {3, 4, 5}, then (A ∪ B)ᶜ is:",
+                options: ["{1, 2, 3, 4, 5}", "{1, 2, 3, 4}", "{6, 7}", "{7}"],
+                correctIndex: 2,
+                explanation: "First find A ∪ B = {1, 2, 3, 4, 5}. The complement (A ∪ B)ᶜ = U − (A ∪ B) = {6, 7}."
+            },
+            {
+                id: 22,
+                source: "PYQ",
+                yearPaper: "2018301 • 2025 Supp (Syllabus Verified)",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "The cardinality of the set A = {ϕ, {ϕ}} is:",
+                options: ["0", "1", "2", "3"],
+                correctIndex: 2,
+                explanation: "Set A contains two distinct elements: the empty set ϕ and the singleton set {ϕ}. Therefore, |A| = 2."
+            },
+
+            // --- New OBE Sample MCQs for CO2 (4) ---
+            {
+                id: 23,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL1",
+                question: "A relation R on a non-empty set A is called an Equivalence Relation if and only if it is:",
+                options: [
+                    "Reflexive, Antisymmetric, and Transitive",
+                    "Reflexive, Symmetric, and Transitive",
+                    "Irreflexive, Symmetric, and Transitive",
+                    "Reflexive and Symmetric only"
+                ],
+                correctIndex: 1,
+                explanation: "In Unit 2.5, an equivalence relation must satisfy three properties: Reflexivity (aRa), Symmetry (aRb ⇒ bRa), and Transitivity (aRb ∧ bRc ⇒ aRc)."
+            },
+            {
+                id: 24,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL2",
+                question: "According to De Morgan's Law in Set Theory, (A ∩ B)′ is equal to:",
+                options: ["A′ ∩ B′", "A′ ∪ B′", "A − B", "(A ∪ B)′"],
+                correctIndex: 1,
+                explanation: "De Morgan's Laws state that the complement of an intersection is the union of complements: (A ∩ B)′ = A′ ∪ B′."
+            },
+            {
+                id: 25,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL3",
+                question: "If n(A) = 25, n(B) = 35, and n(A ∪ B) = 50, what is the value of n(A ∩ B)?",
+                options: ["10", "15", "20", "60"],
+                correctIndex: 0,
+                explanation: "By the Principle of Inclusion-Exclusion: n(A ∪ B) = n(A) + n(B) − n(A ∩ B) ⇒ 50 = 25 + 35 − n(A ∩ B) ⇒ n(A ∩ B) = 60 − 50 = 10."
+            },
+            {
+                id: 26,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO2",
+                unitTitle: "Set Theory & Relations",
+                bl: "BL2",
+                question: "For the relation R = {(1, 3), (2, 4), (3, 5)} from set A = {1, 2, 3, 4} to set B = {3, 4, 5, 6}, what is the Range of R?",
+                options: ["{1, 2, 3}", "{3, 4, 5}", "{1, 2, 3, 4}", "{3, 4, 5, 6}"],
+                correctIndex: 1,
+                explanation: "The Domain of R is the set of first coordinates {1, 2, 3}, and the Range of R is the set of second coordinates {3, 4, 5}."
+            },
+
+            // ================= UNIT 3: COMBINATORICS & GENERATING FUNCTIONS (CO3) =================
+            // --- Verified PYQs (11) ---
+            {
+                id: 27,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "How many distinct ways can you arrange the letters of the word \"BOOK\"?",
+                options: ["24", "12", "6", "4"],
+                correctIndex: 1,
+                explanation: "'BOOK' has 4 letters where 'O' repeats twice. Number of distinct permutations = 4! / 2! = 24 / 2 = 12."
+            },
+            {
+                id: 28,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "What is the value of 5! (5 factorial)?",
+                options: ["120", "60", "720", "24"],
+                correctIndex: 0,
+                explanation: "5! = 5 × 4 × 3 × 2 × 1 = 120."
+            },
+            {
+                id: 29,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "How many permutations of the first 4 natural numbers are there?",
+                options: ["12", "4", "24", "16"],
+                correctIndex: 2,
+                explanation: "The number of permutations of n = 4 distinct objects is 4! = 4 × 3 × 2 × 1 = 24."
+            },
+            {
+                id: 30,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "If you have 8 pigeonholes and 10 pigeons, at least how many pigeonholes will have more than one pigeon?",
+                options: ["1", "2", "3", "8"],
+                correctIndex: 0,
+                explanation: "By the Pigeonhole Principle, when 10 pigeons are placed into 8 holes, at least ⌈10/8⌉ = 2 pigeons must occupy the same hole, guaranteeing at least 1 pigeonhole has more than one pigeon."
+            },
+            {
+                id: 31,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "In how many ways can you choose 2 books from a shelf of 5 books?",
+                options: ["5", "10", "15", "20"],
+                correctIndex: 1,
+                explanation: "Selecting 2 books out of 5 without regard to order is a combination: ⁵C₂ = 5! / (2! × 3!) = (5 × 4) / 2 = 10."
+            },
+            {
+                id: 32,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "The value of ⁿCₙ₋ᵣ is equal to:",
+                options: ["0", "ⁿCᵣ", "ⁿCᵣ₋₁", "ⁿCₙ"],
+                correctIndex: 1,
+                explanation: "By the symmetry identity of binomial coefficients: ⁿCₙ₋ᵣ = n! / [(n − r)! (n − (n − r))!] = n! / [(n − r)! r!] = ⁿCᵣ."
+            },
+            {
+                id: 33,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "If you have 8 different types of fruits and 7 baskets, what is the minimum number of baskets that must contain more than one type of fruit?",
+                options: ["0", "1", "2", "3"],
+                correctIndex: 1,
+                explanation: "By the Pigeonhole Principle (Unit 3.3), with 8 items (pigeons) and 7 baskets (pigeonholes), at least 1 basket must contain ≥ 2 types of fruit."
+            },
+            {
+                id: 34,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "The number of terms in (x + y)ⁿ, where n is a positive integer, is:",
+                options: ["n", "n + 1", "n − 1", "2n"],
+                correctIndex: 1,
+                explanation: "In the Binomial expansion (x + y)ⁿ = Σ ⁿCᵣ xⁿ⁻ʳ yʳ for r = 0, 1, ..., n, there are (n + 1) distinct terms."
+            },
+            {
+                id: 35,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "If a person has 3 shirts and 4 pants, then the total number of outfit combinations is:",
+                options: ["12", "7", "4", "10"],
+                correctIndex: 0,
+                explanation: "By the Fundamental Counting Principle (Product Rule, Unit 3.1), total combinations = 3 × 4 = 12."
+            },
+            {
+                id: 36,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL3",
+                question: "The generating function of the sequence {1, 1, 1, 1, ...} is:",
+                options: ["1 / (1 − x)", "1 / (1 + x)", "x / (1 + x)", "x / (1 − x)"],
+                correctIndex: 0,
+                explanation: "In Unit 3.5 (Generating Functions), G(x) = 1 + x + x² + x³ + ... is an infinite geometric series with first term 1 and ratio x, summing to 1 / (1 − x)."
+            },
+            {
+                id: 37,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "If n! = 720, then the value of n is:",
+                options: ["5", "6", "7", "8"],
+                correctIndex: 1,
+                explanation: "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720. Therefore, n = 6."
+            },
+            {
+                id: 38,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "The (r + 1)ᵗʰ term in the expansion of (a + b)ⁿ is:",
+                options: [
+                    "ⁿCᵣ aⁿ⁻ʳ bʳ",
+                    "ⁿCᵣ aⁿ bʳ",
+                    "ⁿCᵣ aⁿ⁻ʳ⁺¹ bʳ⁺¹",
+                    "ⁿCᵣ₊₁ aⁿ⁻ʳ bʳ"
+                ],
+                correctIndex: 0,
+                explanation: "By the Binomial Theorem (Unit 3.4), the general (r + 1)ᵗʰ term in (a + b)ⁿ is Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ."
+            },
+            {
+                id: 39,
+                source: "PYQ",
+                yearPaper: "2018301 • 2025 Supp (Syllabus Verified)",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL1",
+                question: "The value of ⁷P₃ is:",
+                options: ["35", "210", "120", "42"],
+                correctIndex: 1,
+                explanation: "⁷P₃ = 7! / (7 − 3)! = 7! / 4! = 7 × 6 × 5 = 210."
+            },
+
+            // --- New OBE Sample MCQs for CO3 (4) ---
+            {
+                id: 40,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL3",
+                question: "Find the term independent of x in the binomial expansion of (x + 1/x)⁶:",
+                options: ["15", "20", "6", "12"],
+                correctIndex: 1,
+                explanation: "General term Tᵣ₊₁ = ⁶Cᵣ x⁶⁻ʳ (x⁻¹)ʳ = ⁶Cᵣ x⁶⁻²ʳ. Setting 6 − 2r = 0 gives r = 3. Thus T₄ = ⁶C₃ = (6 × 5 × 4) / (3 × 2 × 1) = 20."
+            },
+            {
+                id: 41,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL3",
+                question: "A drawer contains 11 pairs of socks (22 socks) of different colors. How many socks must you take out blindly to guarantee getting at least one matching pair?",
+                options: ["2", "11", "12", "22"],
+                correctIndex: 2,
+                explanation: "There are k = 11 distinct colors (pigeonholes). By the Pigeonhole Principle, pulling k + 1 = 11 + 1 = 12 socks guarantees at least two share the same color."
+            },
+            {
+                id: 42,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL2",
+                question: "How many distinct permutations can be formed using all the letters of the word \"SUCCESS\"?",
+                options: ["420", "840", "5040", "210"],
+                correctIndex: 0,
+                explanation: "'SUCCESS' has 7 letters: S appears 3 times, C appears 2 times, U appears 1 time, E appears 1 time. Distinct permutations = 7! / (3! × 2!) = 5040 / (6 × 2) = 420."
+            },
+            {
+                id: 43,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO3",
+                unitTitle: "Combinatorics & Generating Functions",
+                bl: "BL3",
+                question: "What is the coefficient of x³ in the generating function G(x) = (1 − x)⁻²?",
+                options: ["2", "3", "4", "6"],
+                correctIndex: 2,
+                explanation: "Using the extended binomial series, (1 − x)⁻² = Σ (k + 1) xᵏ = 1 + 2x + 3x² + 4x³ + ... Thus, the coefficient of x³ (where k = 3) is 3 + 1 = 4."
+            },
+
+            // ================= UNIT 4: GRAPH THEORY (CO4) =================
+            // --- Verified PYQs (8) ---
+            {
+                id: 44,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "What is a walk in a graph?",
+                options: [
+                    "A sequence of vertices connected by edges",
+                    "A disconnected set of isolated nodes",
+                    "A single isolated node in the graph",
+                    "A spanning subgraph with no edges"
+                ],
+                correctIndex: 0,
+                explanation: "In Unit 4.4 (Walks, Paths, Cycle), a walk in a graph G is a finite alternating sequence of vertices and edges beginning and ending with vertices."
+            },
+            {
+                id: 45,
+                source: "PYQ",
+                yearPaper: "2018301 • 2023 (Syllabus Verified)",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "What does it mean for a graph to be connected?",
+                options: [
+                    "It has many disconnected components",
+                    "Every pair of vertices is connected by a path",
+                    "It has no vertices",
+                    "Every vertex has degree 1"
+                ],
+                correctIndex: 1,
+                explanation: "In Unit 4.6 (Connectivity and Components), an undirected graph is connected if there is a path between every pair of distinct vertices."
+            },
+            {
+                id: 46,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "A null graph has how many edges?",
+                options: ["0", "1", "2", "n − 1"],
+                correctIndex: 0,
+                explanation: "A null graph (empty graph) is a graph whose edge set is empty (0 edges), containing only isolated vertices."
+            },
+            {
+                id: 47,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2024 Reg",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "The maximum degree of any vertex in a simple graph with n vertices is:",
+                options: ["2n − 1", "n + 1", "n − 1", "n"],
+                correctIndex: 2,
+                explanation: "In a simple graph (no self-loops or parallel edges), a vertex can be connected to at most all other (n − 1) vertices. Hence maximum degree is n − 1."
+            },
+            {
+                id: 48,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL2",
+                question: "In a simple graph, the maximum number of edges with n vertices is:",
+                options: ["n²", "n(n − 1) / 2", "n(n − 1)", "n(n + 1) / 2"],
+                correctIndex: 1,
+                explanation: "A complete simple graph Kₙ connects every pair of vertices, having ⁿC₂ = n(n − 1) / 2 edges."
+            },
+            {
+                id: 49,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "A graph that contains at least one cycle is known as a:",
+                options: ["Tree", "Acyclic Graph", "Cyclic Graph", "Null Graph"],
+                correctIndex: 2,
+                explanation: "A graph with at least one closed trail/cycle is called a Cyclic Graph, whereas a graph with no cycles is an Acyclic Graph."
+            },
+            {
+                id: 50,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "The minimum number of edges in a connected graph with n vertices is:",
+                options: ["n", "n − 1", "n + 1", "2n"],
+                correctIndex: 1,
+                explanation: "A minimally connected graph on n vertices is a tree, which always contains exactly (n − 1) edges."
+            },
+            {
+                id: 51,
+                source: "PYQ",
+                yearPaper: "2018301 • 2025 Supp (Syllabus Verified)",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL1",
+                question: "A graph in which every vertex has the same degree is called a:",
+                options: ["Regular graph", "Irregular graph", "Null graph", "Directed graph"],
+                correctIndex: 0,
+                explanation: "In Unit 4.2, if deg(v) = k for every vertex v ∈ V, the graph is called a k-regular graph."
+            },
+
+            // --- New OBE Sample MCQs for CO4 (4) ---
+            {
+                id: 52,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL2",
+                question: "A connected multigraph possesses an Euler circuit (closed Eulerian trail) if and only if:",
+                options: [
+                    "Every vertex has an odd degree",
+                    "Every vertex has an even degree",
+                    "Exactly two vertices have odd degree",
+                    "The total number of edges is even"
+                ],
+                correctIndex: 1,
+                explanation: "By Euler's Theorem (Unit 4.5), a connected graph has an Euler circuit if and only if every vertex has even degree (and an Euler path if at most 2 vertices have odd degree)."
+            },
+            {
+                id: 53,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL3",
+                question: "By the Handshaking Lemma, if a graph has 6 vertices each of degree 3, how many edges does the graph have?",
+                options: ["18", "9", "12", "6"],
+                correctIndex: 1,
+                explanation: "Handshaking Lemma: Σ deg(v) = 2|E|. Sum of degrees = 6 × 3 = 18 = 2|E| ⇒ |E| = 18 / 2 = 9 edges."
+            },
+            {
+                id: 54,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL2",
+                question: "Which of the following is a necessary invariant condition for two graphs G₁ and G₂ to be isomorphic?",
+                options: [
+                    "Same number of vertices, same number of edges, and identical degree sequences",
+                    "Both graphs must contain an Euler circuit",
+                    "Both graphs must be complete graphs",
+                    "Both graphs must have an odd number of vertices"
+                ],
+                correctIndex: 0,
+                explanation: "In Unit 4.3 (Isomorphic Graphs), structural invariants preserved under graph isomorphism include vertex count |V|, edge count |E|, and identical degree sequences."
+            },
+            {
+                id: 55,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO4",
+                unitTitle: "Graph Theory",
+                bl: "BL3",
+                question: "How many edges are present in the complete graph K₅ (complete graph with 5 vertices)?",
+                options: ["5", "10", "15", "20"],
+                correctIndex: 1,
+                explanation: "For a complete graph Kₙ, |E| = n(n − 1) / 2. Substituting n = 5 gives 5(5 − 1) / 2 = (5 × 4) / 2 = 10 edges."
+            },
+
+            // ================= UNIT 5: FUZZY SET THEORY (CO5) =================
+            // --- Verified PYQs (3) ---
+            {
+                id: 56,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL1",
+                question: "Which of the following is a common application of fuzzy set theory?",
+                options: [
+                    "Traditional number theory",
+                    "Image processing",
+                    "Deterministic algorithms",
+                    "Linear programming"
+                ],
+                correctIndex: 1,
+                explanation: "Fuzzy set theory models vagueness and imprecision, making it widely applied in Image Processing, AI decision-making, and automated control systems."
+            },
+            {
+                id: 57,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Reg",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL1",
+                question: "Fuzzy union of two fuzzy sets A and B is obtained by:",
+                options: [
+                    "Minimum of the membership values of A and B",
+                    "Maximum of the membership values of A and B",
+                    "Difference of the membership values of A and B",
+                    "Sum of the membership values of A and B"
+                ],
+                correctIndex: 1,
+                explanation: "In Unit 5.3 (Fuzzy Set Theoretic Operations), Fuzzy Union is defined by the maximum operator: μ_{A∪B}(x) = max(μₐ(x), μ_B(x))."
+            },
+            {
+                id: 58,
+                source: "PYQ",
+                yearPaper: "T2418303 • 2025 Supp",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL1",
+                question: "In fuzzy set theory, the membership grade of an element lies in which interval?",
+                options: ["[0, 1]", "(0, 1)", "[0, 1)", "(0, 1]"],
+                correctIndex: 0,
+                explanation: "In Unit 5.2, unlike crisp sets where membership is strictly {0, 1}, fuzzy membership functions map elements to the closed interval [0, 1]."
+            },
+
+            // --- New OBE Sample MCQs for CO5 (4) ---
+            {
+                id: 59,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL2",
+                question: "The standard Fuzzy Intersection (A ∩ B) of two fuzzy sets A and B is defined by:",
+                options: [
+                    "max(μₐ(x), μ_B(x))",
+                    "min(μₐ(x), μ_B(x))",
+                    "1 − μₐ(x)",
+                    "μₐ(x) + μ_B(x)"
+                ],
+                correctIndex: 1,
+                explanation: "Standard Fuzzy Intersection takes the minimum degree of membership for each element: μ_{A∩B}(x) = min(μₐ(x), μ_B(x))."
+            },
+            {
+                id: 60,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL3",
+                question: "Given a fuzzy set A = {(x₁, 0.6), (x₂, 0.7), (x₃, 0.3)}, what is the Fuzzy Complement Ā?",
+                options: [
+                    "{(x₁, 0.6), (x₂, 0.7), (x₃, 0.3)}",
+                    "{(x₁, 0.4), (x₂, 0.3), (x₃, 0.7)}",
+                    "{(x₁, 0.0), (x₂, 0.0), (x₃, 0.0)}",
+                    "{(x₁, 0.3), (x₂, 0.7), (x₃, 0.6)}"
+                ],
+                correctIndex: 1,
+                explanation: "Fuzzy Complement is defined as μ_Ā(x) = 1 − μₐ(x). Calculating each: 1 − 0.6 = 0.4, 1 − 0.7 = 0.3, and 1 − 0.3 = 0.7."
+            },
+            {
+                id: 61,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL3",
+                question: "For the fuzzy set B = {(a, 0.9), (b, 0.4), (c, 0.5), (d, 0.2)}, what is the Height h(B) of fuzzy set B?",
+                options: ["0.2", "0.5", "0.9", "2.0"],
+                correctIndex: 2,
+                explanation: "The height of a fuzzy set is the maximum membership grade among all its elements: max(0.9, 0.4, 0.5, 0.2) = 0.9."
+            },
+            {
+                id: 62,
+                source: "OBE",
+                yearPaper: "OBE Sample",
+                unit: "CO5",
+                unitTitle: "Fuzzy Set Theory",
+                bl: "BL2",
+                question: "In Fuzzy Propositional Logic (Unit 5.4), if fuzzy proposition P has truth value T(P) = 0.7 and Q has truth value T(Q) = 0.4, what is the truth value of the fuzzy conjunction T(P ∧ Q)?",
+                options: ["0.7", "0.4", "0.3", "1.0"],
+                correctIndex: 1,
+                explanation: "In standard fuzzy logic, the truth value of a conjunction P ∧ Q is min(T(P), T(Q)) = min(0.7, 0.4) = 0.4."
+            }
+        ];
+
+        // State Variables
+        let selectedMode = 'practice'; // 'practice' | 'exam'
+        let selectedSource = 'all';      // 'all' | 'PYQ' | 'OBE'
+        let selectedUnit = 'all';        // 'all' | 'CO1' | 'CO2' | 'CO3' | 'CO4' | 'CO5'
+
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};      // { questionIndex: optionIndex }
+        let markedForReview = {};  // { questionIndex: boolean }
+        let timerInterval = null;
+        let timeRemaining = 20 * 60; // 20 minutes in seconds
+        let quizStartTime = null;
+        let timeTakenSeconds = 0;
+
+        // LocalStorage Persistent Stats (v2 key for T2418303 verified bank)
+        let progressData = JSON.parse(localStorage.getItem('sbte_t2418303_progress') || '{"solvedIds":{},"bestExamScore":null}');
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateDashboardStats();
+            updateMatchingCount();
+        });
+
+        // ==================== DASHBOARD & CONFIGURATION LOGIC ====================
+        function selectMode(mode) {
+            selectedMode = mode;
+            const practiceCard = document.getElementById('modeCard-practice');
+            const examCard = document.getElementById('modeCard-exam');
+            const practiceCheck = document.getElementById('modeCheck-practice');
+            const examCheck = document.getElementById('modeCheck-exam');
+            const filterWrapper = document.getElementById('filterControlsWrapper');
+            const examNotice = document.getElementById('examModeNotice');
+            const startLabel = document.getElementById('startQuizBtnLabel');
+
+            if (mode === 'practice') {
+                practiceCard.className = "cursor-pointer rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4 sm:p-5 transition relative";
+                examCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative";
+                practiceCheck.className = "w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center";
+                practiceCheck.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
+                examCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                examCheck.innerHTML = '';
+                filterWrapper.classList.remove('opacity-50', 'pointer-events-none');
+                examNotice.classList.add('hidden');
+                startLabel.textContent = "Start Practice Quiz";
+            } else {
+                examCard.className = "cursor-pointer rounded-xl border-2 border-emerald-600 bg-emerald-50/40 p-4 sm:p-5 transition relative";
+                practiceCard.className = "cursor-pointer rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white p-4 sm:p-5 transition relative";
+                examCheck.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center";
+                examCheck.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
+                practiceCheck.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                practiceCheck.innerHTML = '';
+                filterWrapper.classList.add('opacity-50', 'pointer-events-none');
+                examNotice.classList.remove('hidden');
+                startLabel.textContent = "Start 20-Min Mock Exam";
+            }
+            lucide.createIcons();
+            updateMatchingCount();
+        }
+
+        function selectSource(src) {
+            selectedSource = src;
+            document.querySelectorAll('.src-btn').forEach(btn => {
+                btn.className = "src-btn px-3.5 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-xs sm:text-sm font-semibold text-center transition";
+            });
+            const activeBtn = document.getElementById(`srcBtn-${src}`);
+            activeBtn.className = "src-btn px-3.5 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-xs sm:text-sm font-semibold text-center transition shadow-sm";
+            updateMatchingCount();
+        }
+
+        function getFilteredQuestions() {
+            selectedUnit = document.getElementById('unitSelect').value;
+            return QUESTION_BANK.filter(q => {
+                const matchSource = selectedSource === 'all' || q.source === selectedSource;
+                const matchUnit = selectedUnit === 'all' || q.unit === selectedUnit;
+                return matchSource && matchUnit;
+            });
+        }
+
+        function updateMatchingCount() {
+            const label = document.getElementById('matchingQuestionsText');
+            if (selectedMode === 'exam') {
+                label.textContent = "10 Balanced MCQs (20 Marks • 20 Mins)";
+                return;
+            }
+            const pool = getFilteredQuestions();
+            label.textContent = `${pool.length} Question${pool.length === 1 ? '' : 's'} (${pool.length * 2} Marks)`;
+        }
+
+        function updateDashboardStats() {
+            // Best Score
+            const bestScoreEl = document.getElementById('statBestScore');
+            const bestSubEl = document.getElementById('statBestSub');
+            if (progressData.bestExamScore !== null) {
+                bestScoreEl.textContent = `${progressData.bestExamScore}/20`;
+                bestSubEl.textContent = `${Math.round((progressData.bestExamScore / 20) * 100)}% Mock Best`;
+            } else {
+                bestScoreEl.textContent = "--";
+                bestSubEl.textContent = "No mock attempts";
+            }
+
+            // Solved Count & Unit Mastery
+            const solvedIds = progressData.solvedIds || {};
+            const totalSolved = Object.keys(solvedIds).length;
+            const masteryPct = Math.round((totalSolved / QUESTION_BANK.length) * 100);
+            document.getElementById('statMastery').textContent = `${masteryPct}%`;
+            document.getElementById('statAttemptedCount').textContent = `${totalSolved}/50 Mastered`;
+
+            // Render Unit Mastery Cards
+            const grid = document.getElementById('unitMasteryGrid');
+            grid.innerHTML = '';
+            UNIT_KEYS.forEach(coKey => {
+                const unitQs = QUESTION_BANK.filter(q => q.unit === coKey);
+                const unitSolved = unitQs.filter(q => solvedIds[q.id]).length;
+                const pct = Math.round((unitSolved / unitQs.length) * 100);
+                const info = UNITS[coKey];
+
+                grid.innerHTML += `
+                    <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">${info.code} • ${info.co}</span>
+                                <span class="text-xs font-semibold text-slate-500">${info.marks} Marks</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 mt-2 leading-snug">${info.name}</h4>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-500">${unitSolved}/${unitQs.length} Solved</span>
+                                <span class="text-emerald-700">${pct}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function clearSavedProgress() {
+            progressData = { solvedIds: {}, bestExamScore: null };
+            localStorage.setItem('sbte_t2418303_progress', JSON.stringify(progressData));
+            updateDashboardStats();
+        }
+
+        // ==================== QUIZ INITIALIZATION & ENGINE ====================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function shuffleAndStart() {
+            if (selectedMode === 'exam') {
+                // Sample 2 random questions from each of the 5 units (Total: 10 questions x 2 marks = 20 marks)
+                let sampled = [];
+                UNIT_KEYS.forEach(coKey => {
+                    const unitPool = shuffleArray(QUESTION_BANK.filter(q => q.unit === coKey));
+                    sampled = sampled.concat(unitPool.slice(0, 2));
+                });
+                activeQuestions = sampled;
+            } else {
+                activeQuestions = getFilteredQuestions();
+            }
+
+            if (activeQuestions.length === 0) return;
+
+            // Reset Quiz Session State
+            currentIndex = 0;
+            userAnswers = {};
+            markedForReview = {};
+            quizStartTime = Date.now();
+            clearInterval(timerInterval);
+
+            // Switch Views
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+            document.getElementById('headerHomeBtn').classList.remove('hidden');
+
+            // Setup Mode Badge & Timer
+            const badge = document.getElementById('quizModeBadge');
+            const timerBox = document.getElementById('examTimerBox');
+            if (selectedMode === 'exam') {
+                badge.textContent = "Exam Simulation • 20 Marks";
+                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800";
+                timerBox.classList.remove('hidden');
+                startExamTimer(20 * 60);
+            } else {
+                badge.textContent = "Practice Mode • Instant Solution";
+                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800";
+                timerBox.classList.add('hidden');
+            }
+
+            document.getElementById('qTotalNum').textContent = activeQuestions.length;
+            renderPalette();
+            renderQuestion(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startExamTimer(seconds) {
+            timeRemaining = seconds;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finalizeQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const display = document.getElementById('timerDisplay');
+            const box = document.getElementById('examTimerBox');
+            display.textContent = formatted;
+            if (timeRemaining <= 120) {
+                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-mono font-bold text-sm animate-pulse";
+            } else {
+                box.className = "flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm";
+            }
+        }
+
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = activeQuestions[index];
+            const unitInfo = UNITS[q.unit];
+
+            document.getElementById('qCurrentNum').textContent = index + 1;
+            document.getElementById('qUnitBadge').textContent = `${unitInfo.code} • ${q.unit}`;
+            document.getElementById('qSourceBadge').textContent = `[${q.yearPaper}]`;
+            document.getElementById('qBloomBadge').textContent = `${q.bl}: ${q.bl === 'BL1' ? 'Remember' : q.bl === 'BL2' ? 'Understand' : 'Apply'}`;
+            document.getElementById('questionText').textContent = `Q${index + 1}. ${q.question}`;
+
+            // Render Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            const chosen = userAnswers[index];
+            const isAnswered = chosen !== undefined;
+
+            q.options.forEach((optText, optIdx) => {
+                let btnStyle = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-800";
+                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+                let statusIcon = "";
+
+                if (selectedMode === 'practice' && isAnswered) {
+                    if (optIdx === q.correctIndex) {
+                        btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold";
+                        badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+                        statusIcon = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>';
+                    } else if (optIdx === chosen && chosen !== q.correctIndex) {
+                        btnStyle = "border-rose-500 bg-rose-50 text-rose-950";
+                        badgeStyle = "bg-rose-600 text-white border-rose-600";
+                        statusIcon = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 flex-shrink-0"></i>';
+                    } else {
+                        btnStyle = "border-slate-200 bg-slate-50/60 text-slate-500";
+                    }
+                } else if (selectedMode === 'exam' && chosen === optIdx) {
+                    btnStyle = "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold ring-1 ring-indigo-600";
+                    badgeStyle = "bg-indigo-600 text-white border-indigo-600";
+                }
+
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.onclick = () => handleOptionSelect(optIdx);
+                btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 ${btnStyle}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center flex-shrink-0 ${badgeStyle}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base math-expr">${optText}</span>
+                    </div>
+                    ${statusIcon}
+                `;
+                container.appendChild(btn);
+            });
+
+            // Instant Explanation in Practice Mode
+            const expBox = document.getElementById('instantExplanationBox');
+            const expText = document.getElementById('instantExplanationText');
+            if (selectedMode === 'practice' && isAnswered) {
+                expBox.classList.remove('hidden');
+                expText.textContent = q.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update Prev/Next/Review Button States
+            document.getElementById('prevBtn').disabled = (index === 0);
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === activeQuestions.length - 1) {
+                nextBtn.innerHTML = '<span>Finish & Submit</span><i data-lucide="check" class="w-4 h-4"></i>';
+            } else {
+                nextBtn.innerHTML = '<span>Next</span><i data-lucide="chevron-right" class="w-4 h-4"></i>';
+            }
+
+            const reviewText = document.getElementById('markReviewText');
+            reviewText.textContent = markedForReview[index] ? "Unmark Review" : "Mark for Review";
+
+            renderPalette();
+            lucide.createIcons();
+        }
+
+        function handleOptionSelect(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function clearSelection() {
+            delete userAnswers[currentIndex];
+            renderQuestion(currentIndex);
+        }
+
+        function toggleMarkReview() {
+            markedForReview[currentIndex] = !markedForReview[currentIndex];
+            renderQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                renderQuestion(currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                renderQuestion(currentIndex + 1);
+            } else {
+                openSubmitConfirm();
+            }
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('questionPaletteGrid');
+            grid.innerHTML = '';
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('paletteProgressText').textContent = `${answeredCount}/${activeQuestions.length} Answered`;
+
+            activeQuestions.forEach((_, idx) => {
+                const isAnswered = userAnswers[idx] !== undefined;
+                const isMarked = !!markedForReview[idx];
+                const isCurrent = idx === currentIndex;
+
+                let classes = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+                if (isMarked) {
+                    classes += "bg-amber-400 text-slate-900 ";
+                } else if (isAnswered) {
+                    classes += "bg-emerald-600 text-white ";
+                } else {
+                    classes += "bg-slate-100 hover:bg-slate-200 text-slate-700 ";
+                }
+
+                if (isCurrent) {
+                    classes += "ring-2 ring-indigo-600 ring-offset-1 ";
+                }
+
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.textContent = idx + 1;
+                btn.className = classes;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        // ==================== SUBMISSION & ANALYTICS ====================
+        function openSubmitConfirm() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = activeQuestions.length;
+            const unanswered = total - answeredCount;
+            document.getElementById('submitSummaryText').innerHTML = `
+                You have answered <strong>${answeredCount}</strong> out of <strong>${total}</strong> questions 
+                (${unanswered} unanswered). Are you ready to submit and view your detailed analytics?
+            `;
+            document.getElementById('submitConfirmModal').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirm() {
+            document.getElementById('submitConfirmModal').classList.add('hidden');
+        }
+
+        function finalizeQuiz() {
+            closeSubmitConfirm();
+            clearInterval(timerInterval);
+            timeTakenSeconds = Math.floor((Date.now() - quizStartTime) / 1000);
+
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+
+            const unitStats = {
+                CO1: { total: 0, correct: 0 },
+                CO2: { total: 0, correct: 0 },
+                CO3: { total: 0, correct: 0 },
+                CO4: { total: 0, correct: 0 },
+                CO5: { total: 0, correct: 0 }
+            };
+
+            activeQuestions.forEach((q, idx) => {
+                unitStats[q.unit].total++;
+                const chosen = userAnswers[idx];
+                if (chosen === undefined) {
+                    skipped++;
+                } else if (chosen === q.correctIndex) {
+                    correct++;
+                    unitStats[q.unit].correct++;
+                    progressData.solvedIds[q.id] = true;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const totalMarks = activeQuestions.length * 2;
+            const marksScored = correct * 2;
+            const accuracy = activeQuestions.length > 0 ? Math.round((correct / activeQuestions.length) * 100) : 0;
+
+            // Update Best Exam Score if in Exam Mode
+            if (selectedMode === 'exam') {
+                if (progressData.bestExamScore === null || marksScored > progressData.bestExamScore) {
+                    progressData.bestExamScore = marksScored;
+                }
+            }
+            localStorage.setItem('sbte_t2418303_progress', JSON.stringify(progressData));
+
+            // Populate Results View
+            document.getElementById('resMarksScored').textContent = marksScored;
+            document.getElementById('resTotalMarks').textContent = totalMarks;
+            document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('resCorrectCount').textContent = correct;
+            document.getElementById('resWrongCount').textContent = wrong;
+            document.getElementById('resSkippedCount').textContent = `${skipped} Skipped`;
+
+            const mins = Math.floor(timeTakenSeconds / 60);
+            const secs = timeTakenSeconds % 60;
+            document.getElementById('resTimeTaken').textContent = `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+
+            // Render Unit Breakdown Bars
+            const barsContainer = document.getElementById('unitBreakdownBars');
+            barsContainer.innerHTML = '';
+            UNIT_KEYS.forEach(coKey => {
+                const st = unitStats[coKey];
+                if (st.total === 0) return;
+                const pct = Math.round((st.correct / st.total) * 100);
+                const info = UNITS[coKey];
+                const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 40 ? 'bg-amber-500' : 'bg-rose-500';
+
+                barsContainer.innerHTML += `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+                            <span class="text-slate-800">${info.code} (${info.co}): ${info.name}</span>
+                            <span class="text-slate-600">${st.correct}/${st.total} Correct (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render Detailed Solution Review
+            filterReview('all');
+
+            // Switch Views
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultsView').classList.remove('hidden');
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterReview(filterType) {
+            document.querySelectorAll('.rev-filter-btn').forEach(b => {
+                b.className = "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition";
+            });
+            document.getElementById(`revFilter-${filterType}`).className = "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+
+            const list = document.getElementById('detailedReviewList');
+            list.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            activeQuestions.forEach((q, idx) => {
+                const chosen = userAnswers[idx];
+                const isCorrect = chosen === q.correctIndex;
+                const isSkipped = chosen === undefined;
+
+                if (filterType === 'correct' && !isCorrect) return;
+                if (filterType === 'wrong' && (isCorrect || isSkipped)) return;
+
+                const statusBadge = isCorrect
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+2)</span>'
+                    : isSkipped
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-700">Unattempted (0)</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Incorrect (0)</span>';
+
+                const borderClass = isCorrect ? 'border-emerald-200' : isSkipped ? 'border-slate-200' : 'border-rose-200';
+
+                list.innerHTML += `
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border ${borderClass} space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-slate-500">Q${idx + 1}</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${UNITS[q.unit].code} (${q.unit})</span>
+                                <span class="text-xs font-semibold text-slate-500">[${q.yearPaper}]</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-900 math-expr">${q.question}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+                                <span class="font-bold block text-xs uppercase opacity-75 mb-0.5">Your Answer:</span>
+                                <span class="math-expr font-semibold">${isSkipped ? 'Not Attempted' : `${letters[chosen]}. ${q.options[chosen]}`}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                                <span class="font-bold block text-xs uppercase text-emerald-700 mb-0.5">Correct Answer:</span>
+                                <span class="math-expr font-semibold">${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 border border-slate-200/70 math-expr">
+                            <strong class="text-indigo-900">Explanation:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (list.innerHTML === '') {
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">No questions match this filter category.</div>`;
+            }
+        }
+
+        function retakeSameQuiz() {
+            shuffleAndStart();
+        }
+
+        function resetToDashboard() {
+            clearInterval(timerInterval);
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+            document.getElementById('headerHomeBtn').classList.add('hidden');
+            updateDashboardStats();
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== MODAL HELPERS ====================
+        function openPatternModal() {
+            document.getElementById('patternModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePatternModal() {
+            document.getElementById('patternModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
