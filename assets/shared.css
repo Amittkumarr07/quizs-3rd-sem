@@ -1,6 +1,5 @@
-/* Shared look for every page of the quiz site.
-   Colors, layout and components come from Tailwind classes; only what Tailwind can't express lives here. */
-body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+/* Shared look for every page of the quiz site. Colors, layout and components come from Tailwind classes. */
+body { font-family: 'Inter', system-ui, sans-serif; }
 html { scroll-behavior: smooth; }
 
 /* Scrollbars */
@@ -9,6 +8,7 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.8); }
 .dark ::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.1); }
+.dark ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); }
 
 /* Horizontal tab rows that scroll without a visible bar */
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -17,30 +17,9 @@ html { scroll-behavior: smooth; }
 /* Keyboard focus */
 :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
 
-/* Answer option buttons/cards (all quiz pages) */
-.option-btn, .option-card { transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
-.option-btn:hover:not(:disabled), .option-card:hover:not(:disabled) { transform: translateY(-1px); }
-.option-btn:active:not(:disabled), .option-card:active:not(:disabled) { transform: scale(0.99); }
-
-/* Card entrance animation */
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-card, .animate-fade-up { animation: fadeSlideUp 0.22s ease-out forwards; }
-
 /* Code and math */
 .code-snippet { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-
-/* Same outer container (max-w-7xl) on every page; single-column quiz pages keep a readable inner width */
-.content-narrow > *, .content-medium > * { width: 100%; margin-left: auto; margin-right: auto; }
-.content-narrow > * { max-width: 56rem; }
-.content-medium > * { max-width: 64rem; }
-
-/* Quiz pages: confetti overlay and math-friendly font */
-#confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
-.math-expr { font-family: 'Cambria Math', 'Times New Roman', 'Inter', serif; letter-spacing: 0.01em; }
